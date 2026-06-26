@@ -1,0 +1,16 @@
+<section class="section-block" id="case-timeline" hx-swap-oob="true">
+  <h2>History</h2>
+  <ol class="timeline">
+    {% for event in events %}
+    <li>
+      <time>{{ event.created_at }}</time>
+      <strong>{{ event.get_event_type_display }}</strong>
+      <p>{{ event.description }}</p>
+      {% if event.actor %}<p class="muted small">{{ event.actor.email }}</p>{% endif %}
+    </li>
+    {% empty %}
+    <li>No activity yet.</li>
+    {% endfor %}
+  </ol>
+  <p class="small mt-2"><a href="{% url 'cases:activity' %}?case_code={{ case.case_code }}">Search all activity for this case →</a></p>
+</section>

@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if user.is_authenticated %}
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  {% endif %}
+  <title>{% block title %}{{ platform_name }}{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=10">
+  <link rel="stylesheet" href="{% static 'css/export-buttons.css' %}?v=1">
+  <link rel="icon" href="{% static 'img/logo1.png' %}" type="image/png">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="hb-body"{% if user.is_authenticated %} data-hb-auth="1"{% endif %}>
+  {% if user.is_authenticated %}
+  {% include "includes/navbar.html" %}
+  {% else %}
+  <header class="hb-auth-header">
+    <a href="{% url 'accounts:login' %}" class="hb-auth-brand">
+      <img src="{% static 'img/logo1.png' %}" alt="{{ platform_name }}" class="hb-auth-logo">
+      <span>{{ platform_name }}</span>
+    </a>
+  </header>
+  {% endif %}
+
+  <main class="{% if user.is_authenticated %}container-xl hb-main{% else %}container hb-main-auth{% endif %}">
+    {% if messages %}
+    <div class="hb-messages">
+      {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="hb-page-content">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-xl footer-grid">
+      <div class="footer-brand">
+        <img src="{% static 'img/logo1.png' %}" alt="{{ platform_name }}" class="footer-logo">
+        <p class="footer-tagline">{{ platform_tagline }}</p>
+      </div>
+      {% if user.is_authenticated %}
+      <div class="footer-links">
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
+          <li><a href="{% url 'cases:list' %}">Cases</a></li>
+        </ul>
+      </div>
+      {% endif %}
+      <div class="footer-note">
+        <h3>About this platform</h3>
+        <p>Synthetic youth support.</p>
+        <p>For school and youth support teams.</p>
+      </div>
+    </div>
+    <div class="container-xl footer-bottom">
+      <p>&copy; {% now "Y" %} {{ platform_name }} · Tunisia</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" crossorigin="anonymous"></script>
+  <script src="{% static 'js/hope-bridge.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

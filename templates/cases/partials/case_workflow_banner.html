@@ -1,0 +1,9 @@
+{% if can_counsel %}
+<div id="case-workflow-banner" class="hb-workflow-banner animate-fade-in">
+  <div class="hb-workflow-icon"><i class="bi bi-signpost-split"></i></div>
+  <div>
+    <strong>{{ workflow.title }}</strong>
+    <p class="mb-0 small">{{ workflow.detail }}</p>
+  </div>
+</div>
+{% endif %}

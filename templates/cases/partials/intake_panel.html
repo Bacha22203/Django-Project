@@ -1,0 +1,44 @@
+<div id="intake-panel">
+  {% if panel_alert %}
+  <div class="alert alert-{{ panel_alert.level }} alert-dismissible fade show mb-3" role="alert">
+    {{ panel_alert.message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endif %}
+
+  <form method="post"
+        class="card hb-card hb-intake-form"
+        hx-post="{% url 'cases:intake' %}"
+        hx-target="#intake-panel"
+        hx-swap="outerHTML"
+        hx-encoding="multipart/form-data">
+    {% csrf_token %}
+    <div class="card-body">
+      <div class="row g-3">
+        {% for field in form %}
+        {% if field.name == "governorate" and form.locked_governorate_label %}
+        <div class="col-md-6">
+          <label class="form-label">Governorate</label>
+          <p class="form-control-plaintext fw-semibold mb-0">{{ form.locked_governorate_label }}</p>
+          <p class="form-text">Cases are recorded in your assigned region.</p>
+          {{ field }}
+        </div>
+        {% else %}
+        <div class="col-md-6">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="form-text">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}<div class="text-danger small">{{ field.errors.0 }}</div>{% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card-footer bg-transparent border-top-0 pb-4 px-4">
+      <button type="submit" class="btn btn-primary hb-btn-primary">
+        <i class="bi bi-check-lg me-1"></i>Save case
+      </button>
+      <a href="{% url 'cases:list' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </div>
+  </form>
+</div>

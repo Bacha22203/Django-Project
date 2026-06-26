@@ -1,0 +1,56 @@
+pseudonym,age,governorate,school_name,attendance_rate,grade_trend,missed_days_last_term,behavior_notes,support_sessions_count
+STU-KAI-001,10,kairouan,Kairouan Central High School,48.5,stable,10,Needs encouragement,1
+STU-GAF-002,11,gafsa,Redeyef High School,47.3,stable,8,Works part-time after school,0
+STU-KAS-003,18,kasserine,Kasserine Central High School,56.2,declining,12,Strong effort in math,3
+STU-KAS-004,12,kasserine,Ezzouhour High School,65.4,declining,30,Works part-time after school,2
+STU-SIL-005,11,siliana,Siliana High School,89.7,declining,19,Works part-time after school,0
+STU-BEJ-006,10,beja,Beja Central High School,69.2,declining,1,Motivated but distracted,4
+STU-GAF-007,14,gafsa,Redeyef High School,80.2,declining,22,Improving focus recently,6
+STU-KAI-008,10,kairouan,Kairouan Central High School,94.5,declining,27,Good peer interaction,6
+STU-JEN-009,11,jendouba,Ain Draham Middle School,89.2,stable,24,Needs encouragement,3
+STU-SIL-010,13,siliana,Makthar High School,82.7,stable,30,Needs encouragement,5
+STU-JEN-011,12,jendouba,Ain Draham Middle School,84.1,stable,23,Works part-time after school,2
+STU-KAS-012,13,kasserine,Kasserine Central High School,62.3,declining,29,Family moved recently,3
+STU-SIL-013,13,siliana,Makthar High School,76.1,improving,17,Motivated but distracted,3
+STU-JEN-014,18,jendouba,Jendouba South High School,75.0,improving,24,Needs encouragement,5
+STU-JEN-015,12,jendouba,Jendouba South High School,66.4,stable,10,Motivated but distracted,0
+STU-MAH-016,16,mahdia,Mahdia City High School,80.9,declining,14,Participates occasionally,3
+STU-GAF-017,14,gafsa,Redeyef High School,64.0,improving,23,Quiet in class,5
+STU-KAI-018,14,kairouan,2 Mars Middle School,70.1,improving,8,Often late,3
+STU-MAH-019,18,mahdia,Taher Sfar High School,87.9,stable,2,Needs encouragement,6
+STU-SIL-020,12,siliana,Makthar High School,86.8,improving,0,Strong effort in math,0
+STU-KAI-021,15,kairouan,2 Mars Middle School,76.7,stable,1,Good peer interaction,0
+STU-SID-022,11,sidi_bouzid,Meknassi High School,88.5,stable,4,Often late,1
+STU-GAF-023,16,gafsa,Gafsa South High School,90.4,stable,4,Strong effort in math,6
+STU-LE_-024,15,le_kef,Dahmani Middle School,73.4,stable,1,Strong effort in math,3
+STU-SIL-025,10,siliana,Makthar High School,86.5,stable,1,Strong effort in math,1
+STU-KAS-026,13,kasserine,Kasserine Central High School,79.3,stable,4,Quiet in class,6
+STU-SID-027,13,sidi_bouzid,Meknassi High School,96.2,improving,3,Often late,5
+STU-SID-028,16,sidi_bouzid,Sidi Bouzid High School,88.5,improving,6,Participates occasionally,0
+STU-LE_-029,17,le_kef,Tajerouine High School,88.3,stable,0,Quiet in class,5
+STU-LE_-030,15,le_kef,El Kef High School,75.3,improving,2,Good peer interaction,1
+STU-LE_-031,12,le_kef,Dahmani Middle School,94.5,stable,7,Motivated but distracted,1
+STU-GAF-032,11,gafsa,Gafsa South High School,70.4,stable,3,Strong effort in math,6
+STU-MAH-033,16,mahdia,Borj Erras Middle School,94.2,stable,2,Motivated but distracted,1
+STU-LE_-034,10,le_kef,Dahmani Middle School,92.0,improving,6,Needs encouragement,6
+STU-GAF-035,17,gafsa,Gafsa South High School,76.1,stable,9,Good peer interaction,2
+STU-GAF-036,10,gafsa,Redeyef High School,71.4,improving,8,Family moved recently,0
+STU-GAF-037,12,gafsa,Gafsa South High School,93.8,stable,9,Strong effort in math,0
+STU-KAI-038,13,kairouan,2 Mars Middle School,76.9,stable,9,Participates occasionally,4
+STU-KAI-039,16,kairouan,Kairouan Central High School,84.6,improving,3,Improving focus recently,4
+STU-SIL-040,13,siliana,Bourouis Middle School,88.8,improving,7,Works part-time after school,1
+STU-SIL-041,11,siliana,Siliana High School,98.0,stable,1,Motivated but distracted,4
+STU-GAF-042,13,gafsa,Redeyef High School,96.1,stable,3,Needs encouragement,1
+STU-SIL-043,14,siliana,Siliana High School,85.2,improving,9,Motivated but distracted,6
+STU-GAF-044,10,gafsa,Redeyef High School,96.1,stable,2,Strong effort in math,2
+STU-BEJ-045,11,beja,8 May 1945 High School,77.6,stable,5,Strong effort in math,1
+STU-JEN-046,14,jendouba,Jendouba South High School,95.3,stable,1,Motivated but distracted,2
+STU-LE_-047,14,le_kef,El Kef High School,91.6,improving,2,Quiet in class,2
+STU-SID-048,18,sidi_bouzid,Meknassi High School,70.3,stable,2,Works part-time after school,4
+STU-GAF-049,10,gafsa,Metlaoui Middle School,74.1,stable,0,Improving focus recently,4
+STU-BEJ-050,15,beja,8 May 1945 High School,89.1,stable,5,Family moved recently,1
+STU-GAF-051,16,gafsa,Redeyef High School,94.2,stable,6,Often late,1
+STU-KAS-052,12,kasserine,Ezzouhour High School,96.1,stable,4,Family moved recently,6
+STU-MAH-053,11,mahdia,Borj Erras Middle School,83.2,stable,7,Quiet in class,6
+STU-SIL-054,14,siliana,Siliana High School,88.5,improving,5,Good peer interaction,0
+STU-BEJ-055,11,beja,Beja North Middle School,84.3,improving,0,Family moved recently,5

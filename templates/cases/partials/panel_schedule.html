@@ -1,0 +1,14 @@
+<div id="panel-schedule">
+  {% include "cases/partials/panel_alert.html" %}
+  <form method="post"
+        hx-post="{% url 'cases:detail' case.case_code %}"
+        hx-target="#panel-schedule"
+        hx-swap="outerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="health_action" value="schedule">
+    <input type="hidden" name="panel" value="schedule">
+    <h3>Schedule follow-up</h3>
+    {{ appointment_form.as_p }}
+    <button type="submit" class="btn btn-primary hb-btn-primary">Schedule</button>
+  </form>
+</div>

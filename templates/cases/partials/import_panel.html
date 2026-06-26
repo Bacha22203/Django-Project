@@ -1,0 +1,43 @@
+<div id="import-panel">
+  {% if panel_alert %}
+  <div class="alert alert-{{ panel_alert.level }} alert-dismissible fade show mb-3" role="alert">
+    {{ panel_alert.message }}
+    {% if panel_alert.link %}
+    <div class="mt-2"><a href="{{ panel_alert.link }}" class="alert-link">View cases →</a></div>
+    {% endif %}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endif %}
+
+  <form method="post"
+        enctype="multipart/form-data"
+        class="card hb-card"
+        hx-post="{% url 'cases:import' %}"
+        hx-target="#import-panel"
+        hx-swap="outerHTML"
+        hx-encoding="multipart/form-data">
+    {% csrf_token %}
+    <div class="card-body">
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors.0 }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <p class="small text-muted mb-2">Accepted file type: CSV (.csv)</p>
+      {% if user.is_teacher and user.governorate %}
+      <p class="small text-muted mb-0">
+        <i class="bi bi-geo-alt me-1"></i>
+        Imported students are recorded in <strong>{{ user.get_governorate_display }}</strong>
+        (your assigned region), matching manual case intake.
+      </p>
+      {% endif %}
+    </div>
+    <div class="card-footer bg-transparent border-top-0 pb-4 px-4">
+      <button type="submit" class="btn btn-primary hb-btn-primary">
+        <i class="bi bi-upload me-1"></i>Upload and import
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}My profile — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header">
+
+  <h1><i class="bi bi-person-circle text-primary-custom me-2"></i>My profile</h1>
+
+  <p class="lead">Manage how you appear on Hope Bridge and your professional details.</p>
+
+</section>
+
+
+
+<div class="row g-4">
+
+  <div class="col-lg-4">
+
+    <article class="card hb-card hb-card-accent animate-slide-up">
+
+      <div class="card-body text-center">
+
+        <div class="hb-profile-preview mb-3">
+
+          {% if profile.avatar %}
+
+          <img src="{{ profile.avatar.url }}" alt="" class="hb-profile-avatar-lg">
+
+          {% else %}
+
+          <span class="hb-profile-avatar-lg hb-avatar-initials">{{ profile.initials }}</span>
+
+          {% endif %}
+
+        </div>
+
+        <h2 class="h5 mb-1">{{ user.get_short_label }}</h2>
+
+        <span class="badge hb-role-badge">{{ user.get_role_display }}</span>
+
+        <p class="text-muted small mt-2 mb-0">{{ user.email }}</p>
+
+        {% if user.governorate %}
+
+        <p class="small mt-2"><i class="bi bi-geo-alt me-1"></i>{{ user.get_governorate_display }}</p>
+
+        {% endif %}
+
+      </div>
+
+    </article>
+
+  </div>
+
+
+
+  <div class="col-lg-8">
+
+    <form method="post" enctype="multipart/form-data" class="card hb-card animate-slide-up" style="animation-delay: 0.08s">
+
+      {% csrf_token %}
+
+      <input type="hidden" name="profile_action" value="save">
+
+      <div class="card-header hb-card-header">
+
+        <h2 class="h5 mb-0">Profile settings</h2>
+
+      </div>
+
+      <div class="card-body">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <label class="form-label">Profile photo</label>
+
+            {{ profile_form.avatar }}
+
+            {% if profile.avatar %}
+
+            <div class="form-check mt-2">
+
+              {{ profile_form.remove_avatar }}
+
+              <label class="form-check-label" for="{{ profile_form.remove_avatar.id_for_label }}">Remove current photo</label>
+
+            </div>
+
+            {% endif %}
+
+          </div>
+
+          <div class="col-md-6">
+
+            <label class="form-label">Display name</label>
+
+            {{ profile_form.display_name }}
+
+            <p class="form-text">Shown in the header instead of your email.</p>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <label class="form-label">Job title</label>
+
+            {{ profile_form.job_title }}
+
+          </div>
+
+          <div class="col-md-6">
+
+            <label class="form-label">Phone (optional)</label>
+
+            {{ profile_form.phone }}
+
+          </div>
+
+          <div class="col-12">
+
+            <label class="form-label">Short bio</label>
+
+            {{ profile_form.bio }}
+
+          </div>
+
+        </div>
+
+
+
+        <hr class="my-4">
+
+
+
+        <h3 class="h6 text-primary-custom">Account details</h3>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <label class="form-label">First name</label>
+
+            {{ account_form.first_name }}
+
+          </div>
+
+          <div class="col-md-6">
+
+            <label class="form-label">Last name</label>
+
+            {{ account_form.last_name }}
+
+          </div>
+
+          <div class="col-12">
+
+            <label class="form-label">Organization</label>
+
+            {{ account_form.organization_name }}
+
+          </div>
+
+          <div class="col-12">
+
+            <p class="form-text mb-0"><strong>Email:</strong> {{ user.email }} (cannot be changed here)</p>
+
+            <p class="form-text"><strong>Role:</strong> {{ user.get_role_display }} — assigned by Platform Admin</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card-footer bg-transparent border-top-0 pb-4 px-4">
+
+        <button type="submit" class="btn btn-primary hb-btn-primary">
+
+          <i class="bi bi-check-lg me-1"></i>Save profile
+
+        </button>
+
+        <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary ms-2">Back to dashboard</a>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+

@@ -1,0 +1,32 @@
+<div id="panel-intervention">
+  {% include "cases/partials/panel_alert.html" %}
+  <form method="post"
+        hx-post="{% url 'cases:detail' case.case_code %}"
+        hx-target="#panel-intervention"
+        hx-swap="outerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="intervention">
+    <input type="hidden" name="panel" value="intervention">
+    <h3 class="h6 text-uppercase text-muted mb-3">Add support plan</h3>
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label" for="{{ intervention_form.title.id_for_label }}">Plan title</label>
+        {{ intervention_form.title }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="{{ intervention_form.priority_order.id_for_label }}">Priority</label>
+        {{ intervention_form.priority_order }}
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="{{ intervention_form.explanation.id_for_label }}">Why this step</label>
+        {{ intervention_form.explanation }}
+        {% if intervention_form.explanation.help_text %}
+        <p class="form-text">{{ intervention_form.explanation.help_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary hb-btn-primary mt-3">
+      <i class="bi bi-check-lg me-1"></i>Save plan
+    </button>
+  </form>
+</div>

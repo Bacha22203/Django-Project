@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}Import file — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header">
+
+  <h1><i class="bi bi-upload text-primary-custom me-2"></i>Import student records</h1>
+
+  <p class="lead">Upload a CSV file with one student per row. If the file is not accepted, nothing is saved — please try another file.</p>
+
+</section>
+
+
+
+{% include "cases/partials/import_panel.html" %}
+
+{% endblock %}
+

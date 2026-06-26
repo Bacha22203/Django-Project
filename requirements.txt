@@ -1,0 +1,23 @@
+# Core
+Django>=5.1,<6.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.0
+Pillow>=10.0.0
+
+# API (Track C foundation — used alongside templates)
+djangorestframework>=3.15.0
+
+# Validation
+pydantic>=2.0.0
+
+# Data handling (Scenarios 1 & 2)
+pandas>=2.2.0
+
+# LLM gateway (Track F — OpenRouter)
+httpx>=0.27.0
+qdrant-client>=1.9.0
+sentence-transformers>=2.7.0
+pypdf>=4.0.0
+
+reportlab>=4.0.0
+pytest-django>=4.8.0

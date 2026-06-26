@@ -1,0 +1,14 @@
+<div id="panel-referral">
+  {% include "cases/partials/panel_alert.html" %}
+  <form method="post"
+        hx-post="{% url 'cases:detail' case.case_code %}"
+        hx-target="#panel-referral"
+        hx-swap="outerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="health_action" value="referral">
+    <input type="hidden" name="panel" value="referral">
+    <h3>Create referral</h3>
+    {{ referral_form.as_p }}
+    <button type="submit" class="btn btn-primary hb-btn-primary">Send referral</button>
+  </form>
+</div>

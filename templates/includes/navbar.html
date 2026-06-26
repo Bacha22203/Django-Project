@@ -1,0 +1,194 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark hb-navbar sticky-top" aria-label="Main navigation">
+  <div class="container-xl hb-nav-inner">
+    <a class="navbar-brand hb-brand" href="{% url 'core:dashboard' %}" aria-label="{{ platform_name }} home">
+      <span class="hb-brand-mark">
+        <img src="{% static 'img/logo1.png' %}" alt="" class="hb-brand-logo" aria-hidden="true">
+      </span>
+      <span class="hb-brand-text">{{ platform_name }}</span>
+    </a>
+
+    <button class="navbar-toggler hb-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hbNavMain"
+      aria-controls="hbNavMain" aria-expanded="false" aria-label="Toggle menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="hbNavMain">
+      <ul class="navbar-nav me-auto hb-nav-links">
+        <li class="nav-item">
+          <a class="nav-link{% if nav_section == 'dashboard' %} active{% endif %}" href="{% url 'core:dashboard' %}">
+            <i class="bi bi-house-door me-1"></i>Dashboard
+          </a>
+        </li>
+
+        {% if user.role == 'counselor' %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if nav_section == 'cases' %} active{% endif %}" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-folder2-open me-1"></i>Cases
+          </a>
+          <ul class="dropdown-menu hb-dropdown shadow">
+            <li><a class="dropdown-item{% if nav_url_name == 'list' %} active{% endif %}" href="{% url 'cases:list' %}">All cases</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'intervention_list' %} active{% endif %}" href="{% url 'cases:intervention_list' %}">Priority list</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'referrals_list' %} active{% endif %}" href="{% url 'health:referrals_list' %}">Open referrals</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'activity' %} active{% endif %}" href="{% url 'cases:activity' %}">Activity log</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if nav_section == 'alerts' %} active{% endif %}" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-bell me-1"></i>Alerts
+          </a>
+          <ul class="dropdown-menu hb-dropdown shadow">
+            <li><a class="dropdown-item{% if nav_url_name == 'risk_policy' %} active{% endif %}" href="{% url 'cases:risk_policy' %}">Alert levels</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'follow_up_list' %} active{% endif %}" href="{% url 'health:follow_up_list' %}">Missed sessions</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'risk_monitoring' %} active{% endif %}" href="{% url 'cases:risk_monitoring' %}">Risk monitoring</a></li>
+          </ul>
+        </li>
+
+        {% elif user.role == 'platform_admin' %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if nav_section == 'cases' %} active{% endif %}" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-folder2-open me-1"></i>Cases
+          </a>
+          <ul class="dropdown-menu hb-dropdown shadow">
+            <li><a class="dropdown-item" href="{% url 'cases:list' %}">All cases</a></li>
+            <li><a class="dropdown-item" href="{% url 'cases:intervention_list' %}">Priority list</a></li>
+            <li><a class="dropdown-item" href="{% url 'health:referrals_list' %}">Open referrals</a></li>
+            <li><a class="dropdown-item" href="{% url 'cases:activity' %}">Activity log</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'cases:intake' %}">New case</a></li>
+            <li><a class="dropdown-item" href="{% url 'cases:import' %}">Import file</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if nav_section == 'alerts' %} active{% endif %}" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-bell me-1"></i>Alerts
+          </a>
+          <ul class="dropdown-menu hb-dropdown shadow">
+            <li><a class="dropdown-item" href="{% url 'health:follow_up_list' %}">Missed sessions</a></li>
+            <li><a class="dropdown-item" href="{% url 'cases:risk_monitoring' %}">Risk monitoring</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{% if nav_section == 'insights' %} active{% endif %}" href="{% url 'core:insights' %}">
+            <i class="bi bi-graph-up-arrow me-1"></i>Insights
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if nav_section == 'admin' %} active{% endif %}" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-people me-1"></i>Staff
+          </a>
+          <ul class="dropdown-menu hb-dropdown shadow">
+            <li><a class="dropdown-item{% if nav_url_name == 'staff_directory' %} active{% endif %}" href="{% url 'accounts:staff_directory' %}">Staff directory</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'provision_user' %} active{% endif %}" href="{% url 'accounts:provision_user' %}">Add account</a></li>
+          </ul>
+        </li>
+
+        {% else %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if nav_section == 'cases' %} active{% endif %}" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-folder2-open me-1"></i>Cases
+          </a>
+          <ul class="dropdown-menu hb-dropdown shadow">
+            <li><a class="dropdown-item{% if nav_url_name == 'list' %} active{% endif %}" href="{% url 'cases:list' %}">All cases</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'intake' %} active{% endif %}" href="{% url 'cases:intake' %}">New case</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'import' %} active{% endif %}" href="{% url 'cases:import' %}">Import file</a></li>
+            <li><a class="dropdown-item{% if nav_url_name == 'activity' %} active{% endif %}" href="{% url 'cases:activity' %}">Activity log</a></li>
+          </ul>
+        </li>
+        {% endif %}
+      </ul>
+
+      <ul class="navbar-nav hb-nav-user">
+        {% if user.role == 'teacher' and user.governorate %}
+        <li class="nav-item dropdown hb-nav-alerts-wrap">
+          <a class="nav-link dropdown-toggle hb-nav-alerts-toggle position-relative" href="#" id="hbTeacherAlerts"
+            role="button" data-bs-toggle="dropdown" aria-expanded="false"
+            aria-label="Case updates{% if teacher_alert_count %} — {{ teacher_alert_count }} new{% endif %}">
+            <span class="hb-nav-alerts-icon"><i class="bi bi-bell-fill"></i></span>
+            {% if teacher_alert_count %}
+            <span class="hb-nav-alert-badge">{{ teacher_alert_count }}</span>
+            {% endif %}
+            <span class="d-none d-lg-inline ms-1">Updates</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end hb-dropdown hb-teacher-alerts-menu shadow" aria-labelledby="hbTeacherAlerts">
+            <li class="dropdown-header hb-teacher-alerts-header">
+              <strong>Counselor updates</strong>
+              <span class="d-block small text-muted">{{ user.get_governorate_display }}</span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            {% if teacher_nav_alerts %}
+            {% for event in teacher_nav_alerts %}
+            <li>
+              <a class="dropdown-item hb-teacher-alert-item" href="{% url 'cases:detail' event.case.case_code %}">
+                <span class="hb-teacher-alert-emoji">
+                  {% if event.event_type == 'status_change' %}🔄{% elif event.event_type == 'intervention' %}📋{% elif event.event_type == 'health_session' %}💚{% elif event.event_type == 'referral' %}🤝{% else %}✨{% endif %}
+                </span>
+                <span class="hb-teacher-alert-text">
+                  <strong>{{ event.case.case_code }}</strong>
+                  <span class="d-block small">{{ event.description|truncatechars:72 }}</span>
+                  <span class="hb-teacher-alert-time">{{ event.created_at|timesince }} ago</span>
+                </span>
+              </a>
+            </li>
+            {% endfor %}
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-center small fw-semibold" href="{% url 'core:dashboard' %}">View all on dashboard</a></li>
+            {% else %}
+            <li class="px-3 py-3 text-muted small text-center">
+              <span class="hb-nav-empty-emoji">🌿</span><br>
+              No counselor updates yet in your region.
+            </li>
+            {% endif %}
+          </ul>
+        </li>
+        {% endif %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle hb-user-toggle d-flex align-items-center gap-2" href="#" id="hbUserMenu"
+            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {% if user_profile.avatar %}
+            <img src="{{ user_profile.avatar.url }}" alt="" class="hb-avatar" width="40" height="40">
+            {% else %}
+            <span class="hb-avatar hb-avatar-initials">{{ user_profile.initials }}</span>
+            {% endif %}
+            <span class="hb-user-label d-none d-md-inline">{{ user.get_short_label }}</span>
+            <i class="bi bi-gear-fill hb-gear-icon"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end hb-dropdown hb-user-menu shadow">
+            <li class="dropdown-header">
+              <span class="hb-menu-role">{{ user.get_role_display }}</span>
+              <span class="hb-menu-email">{{ user.email }}</span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item{% if nav_section == 'profile' %} active{% endif %}" href="{% url 'accounts:profile' %}">
+                <i class="bi bi-person-circle me-2"></i>My profile
+              </a>
+            </li>
+            {% if user.is_platform_admin %}
+            <li>
+              <a class="dropdown-item" href="{% url 'accounts:provision_user' %}">
+                <i class="bi bi-person-plus me-2"></i>Provision staff
+              </a>
+            </li>
+            {% endif %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}" class="hb-logout-form">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item text-danger">
+                  <i class="bi bi-box-arrow-right me-2"></i>Sign out
+                </button>
+              </form>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

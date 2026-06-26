@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}New case — {{ platform_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header hb-page-header">
+  <h1><i class="bi bi-person-plus text-primary-custom me-2"></i>New school case</h1>
+  <p class="lead">Enter attendance and school information. The platform scores concern level and prepares the case for counselor review.</p>
+</section>
+
+{% include "cases/partials/intake_panel.html" %}
+{% endblock %}

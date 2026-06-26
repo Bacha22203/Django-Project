@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Staff directory — {{ platform_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header hb-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+  <div>
+    <h1><i class="bi bi-people-fill text-primary-custom me-2"></i>Staff directory</h1>
+    <p class="lead mb-0">{{ staff_total }} active teacher{{ staff_total|pluralize }} and counselor{{ staff_total|pluralize }} on the platform</p>
+  </div>
+  <div class="header-actions">
+    <a href="{% url 'accounts:provision_user' %}" class="btn btn-primary hb-btn-primary">
+      <i class="bi bi-person-plus me-1"></i>Add staff account
+    </a>
+  </div>
+</section>
+
+<section class="filter-bar card hb-card mb-4">
+  <form method="get" class="card-body d-flex flex-wrap gap-3 align-items-end">
+    <div class="form-group inline">
+      <label class="form-label" for="id_role">Role</label>
+      {{ form.role }}
+    </div>
+    <div class="form-group inline">
+      <label class="form-label" for="id_governorate">Region</label>
+      {{ form.governorate }}
+    </div>
+    <button type="submit" class="btn btn-primary hb-btn-primary">Filter</button>
+    <a href="{% url 'accounts:staff_directory' %}" class="btn btn-outline-secondary">Clear</a>
+  </form>
+</section>
+
+{% if staff_by_region %}
+{% for region_label, members in staff_by_region %}
+<section class="card hb-card mb-4 animate-slide-up">
+  <div class="card-header hb-card-header d-flex justify-content-between align-items-center">
+    <h2 class="h5 mb-0"><i class="bi bi-geo-alt me-2"></i>{{ region_label }}</h2>
+    <span class="badge bg-primary-subtle text-primary">{{ members|length }} staff</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover hb-table mb-0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Organization</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in members %}
+        <tr>
+          <td>{{ member.get_full_name|default:"—" }}</td>
+          <td>{{ member.email }}</td>
+          <td>
+            <span class="badge {% if member.role == 'teacher' %}bg-success-subtle text-success{% else %}bg-info-subtle text-info{% endif %}">
+              {{ member.get_role_display }}
+            </span>
+          </td>
+          <td>{{ member.organization_name|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<div class="alert alert-info">No staff match your filters.</div>
+{% endif %}
+{% endblock %}

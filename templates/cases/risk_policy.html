@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Alert levels — {{ platform_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header hb-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+  <div>
+    <h1><i class="bi bi-sliders text-primary-custom me-2"></i>Alert levels</h1>
+    <p class="lead mb-0">Choose the score ranges that label cases as moderate or high concern when teachers add students.</p>
+  </div>
+  <div class="header-actions d-flex flex-wrap gap-2">
+    <a href="{% url 'cases:intervention_list' %}" class="btn btn-outline-primary">
+      <i class="bi bi-exclamation-diamond me-1"></i>Priority list
+    </a>
+    <a href="{% url 'cases:risk_monitoring' %}" class="btn btn-outline-primary">
+      <i class="bi bi-graph-up-arrow me-1"></i>Alert overview
+    </a>
+  </div>
+</section>
+
+<section class="kpi-row hb-kpi-row mb-4">
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up">
+    <span class="kpi-value">0–{{ policy.medium_threshold|add:"-1" }}</span>
+    <span class="kpi-label">Low concern</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-accent animate-slide-up" style="animation-delay: 0.05s">
+    <span class="kpi-value">{{ policy.medium_threshold }}–{{ policy.high_threshold|add:"-1" }}</span>
+    <span class="kpi-label">Moderate concern</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-danger animate-slide-up" style="animation-delay: 0.1s">
+    <span class="kpi-value">{{ policy.high_threshold }}+</span>
+    <span class="kpi-label">High concern</span>
+  </article>
+</section>
+
+<div class="card hb-card mb-4 animate-slide-up">
+  <div class="card-body">
+    <h2 class="h6 text-muted text-uppercase mb-2">How this works</h2>
+    <p class="mb-0">
+      When a teacher records or imports a case, the platform calculates a concern score from school data
+      (attendance, grades, absences, and notes). Scores are compared to the thresholds below.
+      Changing thresholds affects <strong>new assessments</strong>; open cases keep their current label until reviewed.
+    </p>
+  </div>
+</div>
+
+<form method="post" class="card hb-card hb-policy-form animate-slide-up">
+  {% csrf_token %}
+  <div class="card-body">
+    {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <div class="row g-4">
+      <div class="col-md-6">
+        <label class="form-label" for="{{ form.name.id_for_label }}">Policy name</label>
+        {{ form.name }}
+        <p class="form-text">A short label for this set of thresholds (e.g. school year 2025–2026).</p>
+        {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="col-md-6 d-flex align-items-end">
+        <div class="form-check mb-3">
+          {{ form.is_active }}
+          <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+            Use these thresholds for new cases
+          </label>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="{{ form.medium_threshold.id_for_label }}">
+          Moderate concern — from score
+        </label>
+        {{ form.medium_threshold }}
+        <p class="form-text">Students at or above this score appear on the priority list as moderate concern.</p>
+        {% if form.medium_threshold.errors %}<div class="text-danger small">{{ form.medium_threshold.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="{{ form.high_threshold.id_for_label }}">
+          High concern — from score
+        </label>
+        {{ form.high_threshold }}
+        <p class="form-text">Students at or above this score need urgent review.</p>
+        {% if form.high_threshold.errors %}<div class="text-danger small">{{ form.high_threshold.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="card-footer bg-transparent border-top-0 pb-4 px-4 d-flex flex-wrap gap-2">
+    <button type="submit" class="btn btn-primary hb-btn-primary">
+      <i class="bi bi-check-lg me-1"></i>Save alert levels
+    </button>
+    <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary">Back to dashboard</a>
+  </div>
+</form>
+
+{% if policy.updated_at %}
+<p class="text-muted small mt-3 mb-0">
+  Last updated {{ policy.updated_at|date:"j M Y, H:i" }}
+  {% if policy.updated_by %}by {{ policy.updated_by.get_full_name|default:policy.updated_by.email }}{% endif %}
+</p>
+{% endif %}
+{% endblock %}

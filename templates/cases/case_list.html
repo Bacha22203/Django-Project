@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cases — {{ platform_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/insights.css' %}?v=6">
+{% endblock %}
+
+{% block content %}
+{% if regional_visual %}
+<section class="hb-dashboard-hero hb-dashboard-hero-compact hb-case-list-hero animate-fade-in">
+  <div class="hb-dashboard-hero-bg" style="background-image: url('{{ regional_visual.hero_image }}');" role="img" aria-label="{{ regional_visual.alt }}"></div>
+  <div class="hb-dashboard-hero-overlay"></div>
+  <div class="hb-dashboard-hero-shine" aria-hidden="true"></div>
+  <div class="hb-dashboard-hero-content">
+    <span class="hb-dashboard-hero-eyebrow"><i class="bi bi-geo-alt-fill me-1"></i>{{ regional_visual.label }}</span>
+    <h1>Cases in {{ regional_visual.label }}</h1>
+    <p class="hb-dashboard-hero-lead">{{ regional_visual.tagline }}</p>
+  </div>
+</section>
+{% endif %}
+<section class="page-header hb-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+  <div>
+    <h1><i class="bi bi-folder2-open text-primary-custom me-2"></i>Cases</h1>
+    <p class="lead mb-0">{{ stats.total }} case{{ stats.total|pluralize }} match your filters</p>
+  </div>
+  <div class="header-actions hb-export-toolbar">
+    <a href="{% url 'cases:export' %}?{{ request.GET.urlencode }}" class="hb-export-btn hb-export-btn-csv">
+      <i class="bi bi-download" aria-hidden="true"></i><span>Download CSV</span>
+    </a>
+    <a href="{% url 'cases:export_pdf' %}?{{ request.GET.urlencode }}" class="hb-export-btn hb-export-btn-pdf">
+      <i class="bi bi-file-pdf" aria-hidden="true"></i><span>Download PDF</span>
+    </a>
+    <a href="{% url 'cases:activity' %}" class="hb-export-btn hb-export-btn-log">
+      <i class="bi bi-clock-history" aria-hidden="true"></i><span>Activity log</span>
+    </a>
+    {% if user.role == 'teacher' or user.role == 'platform_admin' %}
+    <a href="{% url 'cases:intake' %}" class="btn btn-primary hb-btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>New case
+    </a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="kpi-row hb-kpi-row">
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up">
+    <span class="kpi-value">{{ stats.total }}</span>
+    <span class="kpi-label">Matching cases</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-danger animate-slide-up" style="animation-delay: 0.05s">
+    <span class="kpi-value">{{ stats.high_risk }}</span>
+    <span class="kpi-label">High concern</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-accent animate-slide-up" style="animation-delay: 0.1s">
+    <span class="kpi-value">{{ stats.open }}</span>
+    <span class="kpi-label">Still open</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up" style="animation-delay: 0.15s">
+    <span class="kpi-value">{{ stats.new }}</span>
+    <span class="kpi-label">Awaiting review</span>
+  </article>
+</section>
+
+<section class="card hb-card filter-card">
+  <form method="get" class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label for="id_status" class="form-label">Status</label>
+      {{ filter_form.status }}
+    </div>
+    <div class="col-md-3">
+      <label for="id_risk_level" class="form-label">Risk level</label>
+      {{ filter_form.risk_level }}
+    </div>
+    <div class="col-md-3">
+      <label for="id_governorate" class="form-label">Governorate</label>
+      {{ filter_form.governorate }}
+    </div>
+    <div class="col-md-3">
+      <button type="submit" class="btn btn-primary hb-btn-primary w-100">Apply filters</button>
+    </div>
+  </form>
+</section>
+
+<section class="table-responsive hb-table-wrap">
+  <table class="table hb-table">
+    <thead>
+      <tr>
+        <th>Case code</th>
+        <th>Pseudonym</th>
+        <th>Governorate</th>
+        <th>Status</th>
+        <th>Risk</th>
+        <th>Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for case in cases %}
+      <tr>
+        <td><a href="{% url 'cases:detail' case.case_code %}">{{ case.case_code }}</a></td>
+        <td>{{ case.pseudonym }}</td>
+        <td>{{ case.get_governorate_display }}</td>
+        <td><span class="badge bg-secondary">{{ case.get_status_display }}</span></td>
+        <td><span class="badge risk-{{ case.risk_level }}">{{ case.get_risk_level_display }}</span></td>
+        <td>{{ case.updated_at|date:"M j, Y" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="text-muted text-center py-4">No cases match your filters.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

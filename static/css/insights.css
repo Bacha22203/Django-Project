@@ -1,0 +1,709 @@
+/* Hope Bridge — Platform Insights dashboard */
+
+/* —— Role dashboard hero (admin, teacher, counselor) —— */
+.hb-dashboard-hero,
+.hb-admin-dashboard-hero {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 340px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-hover);
+}
+
+.hb-dashboard-hero-bg,
+.hb-admin-dashboard-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 38%;
+  filter: brightness(1.1) contrast(1.06) saturate(1.12);
+  transform: scale(1.08);
+  animation: hbKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hb-dashboard-hero-overlay,
+.hb-admin-dashboard-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(9, 77, 67, 0.68) 0%,
+    rgba(13, 107, 92, 0.42) 45%,
+    rgba(13, 107, 92, 0.18) 100%
+  );
+}
+
+.hb-dashboard-hero-overlay-warm {
+  background: linear-gradient(
+    105deg,
+    rgba(9, 77, 67, 0.72) 0%,
+    rgba(42, 120, 108, 0.48) 50%,
+    rgba(13, 107, 92, 0.2) 100%
+  );
+}
+
+.hb-dashboard-hero-shine,
+.hb-admin-dashboard-hero-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: hbHeroShine 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hb-dashboard-hero-content,
+.hb-admin-dashboard-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 3.25rem 2.5rem;
+  color: #fff;
+  max-width: 720px;
+  animation: slideUp 0.7s ease backwards;
+}
+
+.hb-dashboard-hero-eyebrow,
+.hb-admin-dashboard-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.hb-dashboard-hero h1,
+.hb-admin-dashboard-hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  margin: 0 0 0.75rem;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.35);
+  line-height: 1.1;
+}
+
+.hb-dashboard-hero-lead,
+.hb-admin-dashboard-hero-lead {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0 0 0.85rem;
+  max-width: 520px;
+  line-height: 1.5;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hb-dashboard-hero-scope {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 1.15rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hb-dashboard-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.hb-dashboard-hero-cta,
+.hb-admin-dashboard-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.hb-dashboard-hero-cta-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  box-shadow: none;
+}
+
+.hb-dashboard-hero-cta:hover,
+.hb-admin-dashboard-hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  background: #fff;
+  color: var(--color-primary-dark);
+}
+
+.hb-dashboard-hero-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.hb-dashboard-hero-plain {
+  margin-bottom: 2rem;
+}
+
+.hb-kpi-row-animated {
+  margin-top: 0.25rem;
+}
+
+@keyframes hbKenBurns {
+  0% {
+    transform: scale(1.06) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate(-1%, -0.5%);
+  }
+}
+
+@keyframes hbHeroShine {
+  0%, 100% {
+    background-position: 200% 0;
+    opacity: 0;
+  }
+  50% {
+    background-position: -100% 0;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .hb-dashboard-hero,
+  .hb-admin-dashboard-hero {
+    min-height: 300px;
+  }
+
+  .hb-dashboard-hero-compact {
+    min-height: 220px;
+  }
+
+  .hb-dashboard-hero-content,
+  .hb-admin-dashboard-hero-content {
+    padding: 2.25rem 1.5rem;
+  }
+}
+
+/* Compact hero — counselor dashboard & case list */
+.hb-dashboard-hero-compact {
+  min-height: 260px;
+  margin-bottom: 1.75rem;
+}
+
+.hb-dashboard-hero-compact .hb-dashboard-hero-content {
+  padding: 2.5rem 2rem;
+}
+
+.hb-case-list-hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.4);
+  line-height: 1.15;
+}
+
+.hb-case-list-hero .hb-dashboard-hero-lead {
+  margin-bottom: 0;
+}
+
+.hb-insights-hero {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 260px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-hover);
+}
+
+.hb-insights-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 40%;
+  filter: brightness(1.08) contrast(1.05) saturate(1.1);
+  transform: scale(1.02);
+  transition: transform 8s ease;
+}
+
+.hb-insights-hero:hover .hb-insights-hero-bg {
+  transform: scale(1.06);
+}
+
+.hb-insights-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(9, 77, 67, 0.72) 0%,
+    rgba(13, 107, 92, 0.45) 50%,
+    rgba(13, 107, 92, 0.25) 100%
+  );
+}
+
+.hb-insights-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 2.75rem 2.25rem;
+  color: #fff;
+  max-width: 720px;
+}
+
+.hb-insights-hero h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+  font-weight: 800;
+  margin: 0 0 0.65rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  line-height: 1.15;
+}
+
+.hb-insights-hero .lead {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  max-width: 560px;
+  margin: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+  opacity: 0.95;
+}
+
+/* KPI grid */
+.hb-insights-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.hb-insight-kpi {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hb-insight-kpi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-primary);
+}
+
+.hb-insight-kpi-teal::before { background: var(--color-teal); }
+.hb-insight-kpi-danger::before { background: var(--color-danger); }
+.hb-insight-kpi-accent::before { background: var(--color-accent); }
+.hb-insight-kpi-success::before { background: var(--color-success); }
+.hb-insight-kpi-muted::before { background: var(--color-muted); }
+
+.hb-insight-kpi:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.hb-insight-kpi-icon {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+  opacity: 0.85;
+}
+
+.hb-insight-kpi-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.hb-insight-kpi-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+.hb-insight-kpi-detail {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-top: 0.35rem;
+}
+
+/* Chart cards */
+.hb-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 992px) {
+  .hb-insights-grid { grid-template-columns: 1fr; }
+}
+
+.hb-insight-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  transition: box-shadow 0.3s ease;
+}
+
+.hb-insight-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.hb-insight-card-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 992px) {
+  .hb-insight-card-wide { grid-column: span 1; }
+}
+
+.hb-insight-card-header h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+  color: var(--color-primary-dark);
+}
+
+.hb-chart-wrap {
+  position: relative;
+  height: 260px;
+  min-height: 260px;
+  margin-top: 1rem;
+}
+
+.hb-chart-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hb-chart-tall { height: 320px; }
+.hb-chart-square { height: 240px; max-width: 280px; margin-left: auto; margin-right: auto; }
+
+.hb-risk-legend {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.hb-risk-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.hb-risk-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Regional spotlight */
+.hb-regional-spotlight {
+  margin-bottom: 2.5rem;
+}
+
+.hb-section-header h2 {
+  font-size: 1.35rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.25rem;
+}
+
+.hb-section-header p {
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+.hb-regional-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.hb-regional-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  animation: slideUp 0.6s ease backwards;
+}
+
+.hb-regional-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hb-regional-card-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.hb-regional-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+
+.hb-regional-view-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hb-regional-card:hover .hb-regional-view-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hb-regional-img-wrap {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+}
+
+.hb-regional-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hb-regional-card:hover .hb-regional-img {
+  transform: scale(1.08);
+}
+
+.hb-regional-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(9, 77, 67, 0.7), transparent 60%);
+}
+
+.hb-regional-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary-dark);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hb-regional-body {
+  padding: 1.15rem;
+}
+
+.hb-regional-body h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+  color: var(--color-primary-dark);
+}
+
+.hb-regional-tagline {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin: 0 0 0.85rem;
+  line-height: 1.4;
+}
+
+.hb-regional-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.hb-regional-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hb-regional-stats dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.hb-regional-stats dd {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text);
+}
+
+/* Bottom mini cards */
+.hb-insights-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.hb-insight-mini-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+.hb-insight-mini-card h3 {
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  margin: 0 0 0.85rem;
+}
+
+.hb-staff-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hb-staff-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+.hb-staff-list li:last-child { border-bottom: none; }
+
+.hb-staff-list strong {
+  color: var(--color-primary);
+}
+
+/* Regional hero (dashboard / case list) */
+.hb-regional-hero {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 140px;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.hb-regional-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.hb-regional-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 77, 67, 0.88) 0%, rgba(13, 107, 92, 0.55) 100%);
+}
+
+.hb-regional-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 1.75rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 140px;
+}
+
+.hb-regional-hero-icon {
+  font-size: 2rem;
+  opacity: 0.9;
+}
+
+.hb-regional-hero h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.25rem;
+}
+
+.hb-regional-hero p {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.9;
+  max-width: 480px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.55s ease backwards;
+}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Add staff — {{ platform_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Add staff account</h1>
+  <p class="lead">Create a login for a teacher or counselor. Admin accounts are set up separately.</p>
+</section>
+
+<form method="post" class="form-card">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+  <div class="form-errors">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  {% for field in form %}
+  <div class="form-group">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
+    {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="btn btn-primary">Create account</button>
+</form>
+{% endblock %}

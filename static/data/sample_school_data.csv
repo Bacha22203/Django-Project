@@ -1,0 +1,6 @@
+pseudonym,age,governorate,school_name,attendance_rate,grade_trend,missed_days_last_term,behavior_notes,support_sessions_count
+Student-Alpha-01,14,kasserine,Lycée Ibn Khaldoun Kasserine,62.5,declining,18,Often absent and withdrawn in class,1
+Student-Beta-02,15,kairouan,Collège Kairouan Centre,78.0,stable,9,Mild disengagement reported by homeroom teacher,2
+Student-Gamma-03,13,mahdia,École Mahdia Nord,91.0,improving,3,Positive trend after tutoring,4
+Student-Delta-04,16,jendouba,Lycée Jendouba,55.0,declining,22,Frequent truant days and conflict with peers,0
+Student-Epsilon-05,12,gafsa,Collège Gafsa Sud,68.0,declining,14,Parent contact requested for attendance,1

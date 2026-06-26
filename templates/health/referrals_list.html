@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}Open referrals — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header">
+
+  <h1><i class="bi bi-arrow-left-right text-primary-custom me-2"></i>Open referrals</h1>
+
+  <p class="lead">Cross-sector handoffs waiting for acceptance — school to health or digital support.</p>
+
+</section>
+
+
+
+<div class="card hb-card animate-slide-up">
+
+  <div class="table-responsive">
+
+    <table class="table table-hover hb-table mb-0">
+
+      <thead>
+
+        <tr>
+
+          <th>Case</th>
+
+          <th>To sector</th>
+
+          <th>Reason</th>
+
+          <th>Created by</th>
+
+          <th>Date</th>
+
+          <th></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {% for ref in referrals %}
+
+        <tr>
+
+          <td><strong>{{ ref.case.case_code }}</strong></td>
+
+          <td><span class="badge bg-info text-dark">{{ ref.get_to_sector_display }}</span></td>
+
+          <td>{{ ref.reason|truncatewords:12 }}</td>
+
+          <td class="small">{{ ref.created_by.email }}</td>
+
+          <td class="small">{{ ref.created_at }}</td>
+
+          <td><a href="{% url 'cases:detail' ref.case.case_code %}" class="btn btn-sm btn-outline-primary">Open case</a></td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr><td colspan="6" class="text-center text-muted py-5">No pending referrals — great teamwork!</td></tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+

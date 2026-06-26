@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Priority list — {{ platform_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header hb-page-header">
+  <h1><i class="bi bi-exclamation-diamond text-primary-custom me-2"></i>Priority list</h1>
+  <p class="lead">Students with moderate or high concern — review highest scores first.</p>
+</section>
+
+<section class="kpi-row hb-kpi-row">
+  <article class="kpi-card hb-kpi-card hb-kpi-danger animate-slide-up">
+    <span class="kpi-value">{{ stats.high }}</span>
+    <span class="kpi-label"><i class="bi bi-exclamation-triangle me-1"></i>High concern</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-accent animate-slide-up" style="animation-delay: 0.05s">
+    <span class="kpi-value">{{ stats.medium }}</span>
+    <span class="kpi-label"><i class="bi bi-flag me-1"></i>Moderate concern</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up" style="animation-delay: 0.1s">
+    <span class="kpi-value">{{ stats.total }}</span>
+    <span class="kpi-label">On this list</span>
+  </article>
+</section>
+
+<div class="card hb-card table-card animate-slide-up">
+  <div class="table-responsive">
+    <table class="table table-hover hb-table mb-0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Case</th>
+          <th>Concern</th>
+          <th>Status</th>
+          <th>Why flagged</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for case in cases %}
+        <tr>
+          <td><span class="badge {% if case.risk_level == 'high' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ forloop.counter }}</span></td>
+          <td>
+            <strong>{{ case.case_code }}</strong><br>
+            <span class="text-muted small">{{ case.pseudonym }}</span>
+          </td>
+          <td>
+            <span class="risk-pill risk-{{ case.risk_level }}">{{ case.get_risk_level_display }}</span>
+            <span class="small text-muted">({{ case.risk_score }}/100)</span>
+          </td>
+          <td><span class="status-pill status-{{ case.status }}">{{ case.get_status_display }}</span></td>
+          <td class="small">{{ case.risk_explanation|truncatewords:16 }}</td>
+          <td>
+            <a href="{% url 'cases:detail' case.case_code %}" class="btn btn-sm btn-outline-primary">Review</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-5">
+            <i class="bi bi-check-circle text-success fs-4 d-block mb-2"></i>
+            No cases need urgent review at current alert levels.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

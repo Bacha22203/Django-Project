@@ -1,0 +1,9 @@
+<div id="case-status-card" class="card hb-card" hx-swap-oob="true">
+  <h2>Case status</h2>
+  <p><span class="status-pill status-{{ case.status }}">{{ case.get_status_display }}</span></p>
+  <p>Opened by {{ case.created_by.email }}</p>
+  <p class="muted small">{{ case.created_at }}</p>
+  {% if case.assigned_counselor %}
+  <p>Counselor: {{ case.assigned_counselor.email }}</p>
+  {% endif %}
+</div>

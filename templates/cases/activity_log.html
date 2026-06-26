@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}Activity log — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header">
+
+  <h1><i class="bi bi-clock-history text-primary-custom me-2"></i>Activity log</h1>
+
+  <p class="lead">Search who did what, when — across all cases you can access.</p>
+
+</section>
+
+
+
+<form method="get" class="card hb-card mb-4 filter-bar hb-activity-filters">
+
+  <div class="row g-3 align-items-end">
+
+    <div class="col-md-3">
+
+      <label class="form-label">{{ form.case_code.label }}</label>
+
+      {{ form.case_code }}
+
+    </div>
+
+    <div class="col-md-3">
+
+      <label class="form-label">{{ form.pseudonym.label }}</label>
+
+      {{ form.pseudonym }}
+
+    </div>
+
+    <div class="col-md-2">
+
+      <label class="form-label">{{ form.date_from.label }}</label>
+
+      {{ form.date_from }}
+
+    </div>
+
+    <div class="col-md-2">
+
+      <label class="form-label">{{ form.date_to.label }}</label>
+
+      {{ form.date_to }}
+
+    </div>
+
+    <div class="col-md-2">
+
+      <label class="form-label">{{ form.event_type.label }}</label>
+
+      {{ form.event_type }}
+
+    </div>
+
+    <div class="col-12">
+
+      <button type="submit" class="btn btn-primary hb-btn-primary">Search</button>
+
+      <a href="{% url 'cases:activity' %}" class="btn btn-outline-secondary ms-2">Clear</a>
+
+    </div>
+
+  </div>
+
+</form>
+
+
+
+<p class="text-muted">{{ total }} event(s) shown (max 200)</p>
+
+
+
+<div class="card hb-card table-card">
+
+  <div class="table-responsive">
+
+    <table class="table table-hover hb-table mb-0">
+
+      <thead>
+
+        <tr>
+
+          <th>When</th>
+
+          <th>Case</th>
+
+          <th>Student code</th>
+
+          <th>Event</th>
+
+          <th>Description</th>
+
+          <th>By</th>
+
+          <th></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {% for event in events %}
+
+        <tr>
+
+          <td class="small">{{ event.created_at }}</td>
+
+          <td><strong>{{ event.case.case_code }}</strong></td>
+
+          <td>{{ event.case.pseudonym }}</td>
+
+          <td><span class="badge bg-secondary">{{ event.get_event_type_display }}</span></td>
+
+          <td>{{ event.description|truncatewords:15 }}</td>
+
+          <td class="small">{% if event.actor %}{{ event.actor.email }}{% else %}—{% endif %}</td>
+
+          <td><a href="{% url 'cases:detail' event.case.case_code %}" class="btn btn-sm btn-outline-primary">Open</a></td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr><td colspan="7" class="text-center text-muted py-4">No activity found. Try different filters.</td></tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+

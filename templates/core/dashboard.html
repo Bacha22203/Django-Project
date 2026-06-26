@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard — {{ platform_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/insights.css' %}?v=6">
+{% endblock %}
+
+{% block content %}
+
+{% if user.is_platform_admin %}
+<section class="hb-dashboard-hero animate-fade-in">
+  <div class="hb-dashboard-hero-bg" style="background-image: url('{{ school_hero.image }}');" role="img" aria-label="{{ school_hero.alt }}"></div>
+  <div class="hb-dashboard-hero-overlay"></div>
+  <div class="hb-dashboard-hero-shine" aria-hidden="true"></div>
+  <div class="hb-dashboard-hero-content">
+    <span class="hb-dashboard-hero-eyebrow">Hope Bridge · National platform</span>
+    <h1>Hi {{ greeting_name }} <span class="hb-wave" aria-hidden="true">👋</span></h1>
+    <p class="hb-dashboard-hero-lead">{{ summary }}</p>
+    <div class="hb-dashboard-hero-actions">
+      <a href="{% url 'core:insights' %}" class="hb-dashboard-hero-cta">
+        <i class="bi bi-graph-up-arrow me-2"></i>View platform insights
+      </a>
+    </div>
+  </div>
+</section>
+
+{% elif user.is_counselor and regional_visual %}
+<section class="hb-dashboard-hero hb-dashboard-hero-compact animate-fade-in">
+  <div class="hb-dashboard-hero-bg" style="background-image: url('{{ regional_visual.hero_image }}');" role="img" aria-label="{{ regional_visual.alt }}"></div>
+  <div class="hb-dashboard-hero-overlay hb-dashboard-hero-overlay-warm"></div>
+  <div class="hb-dashboard-hero-shine" aria-hidden="true"></div>
+  <div class="hb-dashboard-hero-content">
+    <span class="hb-dashboard-hero-eyebrow"><i class="bi bi-heart-pulse me-1"></i>Counselor · {{ regional_visual.label }}</span>
+    <h1>Hi {{ greeting_name }} <span class="hb-wave" aria-hidden="true">👋</span></h1>
+    <p class="hb-dashboard-hero-lead">{{ summary }}</p>
+    {% if metrics.scoped and metrics.scope_label %}
+    <p class="hb-dashboard-hero-scope">Cases and follow-ups below are for <strong>{{ metrics.scope_label }}</strong> only.</p>
+    {% endif %}
+    <div class="hb-dashboard-hero-actions">
+      <a href="{% url 'cases:intervention_list' %}" class="hb-dashboard-hero-cta">
+        <i class="bi bi-exclamation-diamond me-2"></i>Priority list
+      </a>
+      <a href="{% url 'health:follow_up_list' %}" class="hb-dashboard-hero-cta hb-dashboard-hero-cta-secondary">
+        <i class="bi bi-calendar-check me-2"></i>Follow-up sessions
+      </a>
+      <a href="{% url 'cases:list' %}" class="hb-dashboard-hero-cta hb-dashboard-hero-cta-secondary">
+        <i class="bi bi-folder2-open me-2"></i>View cases
+      </a>
+    </div>
+  </div>
+</section>
+
+{% elif user.is_counselor %}
+<section class="hb-dashboard-hero hb-dashboard-hero-compact animate-fade-in">
+  <div class="hb-dashboard-hero-bg" style="background-image: url('{{ counselor_hero.image }}');" role="img" aria-label="{{ counselor_hero.alt }}"></div>
+  <div class="hb-dashboard-hero-overlay hb-dashboard-hero-overlay-warm"></div>
+  <div class="hb-dashboard-hero-shine" aria-hidden="true"></div>
+  <div class="hb-dashboard-hero-content">
+    <span class="hb-dashboard-hero-eyebrow"><i class="bi bi-heart-pulse me-1"></i>Counselor hub</span>
+    <h1>Hi {{ greeting_name }} <span class="hb-wave" aria-hidden="true">👋</span></h1>
+    <p class="hb-dashboard-hero-lead">{{ summary }}</p>
+    <div class="hb-dashboard-hero-actions">
+      <a href="{% url 'cases:intervention_list' %}" class="hb-dashboard-hero-cta">
+        <i class="bi bi-exclamation-diamond me-2"></i>Priority list
+      </a>
+      <a href="{% url 'health:follow_up_list' %}" class="hb-dashboard-hero-cta hb-dashboard-hero-cta-secondary">
+        <i class="bi bi-calendar-check me-2"></i>Follow-up sessions
+      </a>
+      <a href="{% url 'cases:list' %}" class="hb-dashboard-hero-cta hb-dashboard-hero-cta-secondary">
+        <i class="bi bi-folder2-open me-2"></i>View cases
+      </a>
+    </div>
+  </div>
+</section>
+
+{% elif regional_visual %}
+<section class="hb-dashboard-hero animate-fade-in">
+  <div class="hb-dashboard-hero-bg" style="background-image: url('{{ regional_visual.hero_image }}');" role="img" aria-label="{{ regional_visual.alt }}"></div>
+  <div class="hb-dashboard-hero-overlay"></div>
+  <div class="hb-dashboard-hero-shine" aria-hidden="true"></div>
+  <div class="hb-dashboard-hero-content">
+    <span class="hb-dashboard-hero-eyebrow"><i class="bi bi-geo-alt-fill me-1"></i>{{ regional_visual.label }}</span>
+    <h1>Hi {{ greeting_name }} <span class="hb-wave" aria-hidden="true">👋</span></h1>
+    <p class="hb-dashboard-hero-lead">{{ summary }}</p>
+    {% if metrics.scoped and metrics.scope_label %}
+    <p class="hb-dashboard-hero-scope">Figures below are for <strong>{{ metrics.scope_label }}</strong> only.</p>
+    {% endif %}
+    <div class="hb-dashboard-hero-actions">
+      <a href="{% url 'cases:intake' %}" class="hb-dashboard-hero-cta">
+        <i class="bi bi-plus-lg me-2"></i>Add new case
+      </a>
+      <a href="{% url 'cases:list' %}" class="hb-dashboard-hero-cta hb-dashboard-hero-cta-secondary">
+        <i class="bi bi-folder2-open me-2"></i>View cases
+      </a>
+    </div>
+  </div>
+</section>
+
+{% else %}
+<section class="dashboard-hero hb-dashboard-hero-plain animate-fade-in">
+  <h1>Hi {{ greeting_name }} <span class="hb-wave" aria-hidden="true">👋</span></h1>
+  <p class="lead">{{ summary }}</p>
+</section>
+{% endif %}
+
+<section class="kpi-row hb-kpi-row hb-kpi-row-animated">
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up">
+    <span class="kpi-value">{{ metrics.total_cases }}</span>
+    <span class="kpi-label">{% if metrics.scoped %}Cases in your region{% else %}Cases on file{% endif %}</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-danger animate-slide-up" style="animation-delay: 0.06s">
+    <span class="kpi-value">{{ metrics.high_risk_cases }}</span>
+    <span class="kpi-label">Need urgent attention</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-accent animate-slide-up" style="animation-delay: 0.12s">
+    <span class="kpi-value">{{ metrics.workflow_completion_rate }}%</span>
+    <span class="kpi-label">Cases followed through</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up" style="animation-delay: 0.18s">
+    <span class="kpi-value">{{ metrics.open_cases }}</span>
+    <span class="kpi-label">Still open</span>
+  </article>
+</section>
+
+{% if user.is_teacher and teacher_updates %}
+<section class="hb-teacher-alerts animate-slide-up" style="animation-delay: 0.15s">
+  <div class="hb-teacher-alerts-header">
+    <h2><i class="bi bi-bell-fill me-2"></i>Counselor updates in your region</h2>
+    <p class="mb-0">Recent progress on cases in {{ metrics.scope_label|default:"your governorate" }}</p>
+  </div>
+  <div class="hb-teacher-alerts-grid">
+    {% for event in teacher_updates %}
+    <article class="hb-teacher-alert-card">
+      <div class="hb-teacher-alert-icon">
+        {% if event.event_type == 'status_change' %}
+        <i class="bi bi-arrow-repeat"></i>
+        {% elif event.event_type == 'intervention' %}
+        <i class="bi bi-clipboard-check"></i>
+        {% elif event.event_type == 'health_session' %}
+        <i class="bi bi-calendar-heart"></i>
+        {% elif event.event_type == 'referral' %}
+        <i class="bi bi-share"></i>
+        {% else %}
+        <i class="bi bi-stars"></i>
+        {% endif %}
+      </div>
+      <div class="hb-teacher-alert-body">
+        <span class="hb-teacher-alert-case">{{ event.case.case_code }}</span>
+        <p class="mb-1">{{ event.description }}</p>
+        <span class="hb-teacher-alert-meta">
+          {{ event.get_event_type_display }} · {{ event.created_at|timesince }} ago
+          {% if event.actor %} · {{ event.actor.get_short_label }}{% endif %}
+        </span>
+      </div>
+      <a href="{% url 'cases:detail' event.case.case_code %}" class="hb-teacher-alert-link">View case</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if user.is_teacher and teacher_progress %}
+<section class="card hb-card mb-4 animate-slide-up" style="animation-delay: 0.18s">
+  <div class="card-header hb-card-header">
+    <h2 class="h5 mb-0"><i class="bi bi-graph-up me-2"></i>Cases being followed up</h2>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover hb-table mb-0">
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>Status</th>
+          <th>Concern</th>
+          <th>Counselor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for case in teacher_progress %}
+        <tr>
+          <td><a href="{% url 'cases:detail' case.case_code %}" class="table-link">{{ case.case_code }}</a></td>
+          <td>{{ case.get_status_display }}</td>
+          <td>{{ case.get_risk_level_display }}</td>
+          <td>{{ case.assigned_counselor.get_short_label|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if user.role == 'counselor' or user.role == 'platform_admin' %}
+<section class="kpi-row hb-kpi-row hb-kpi-row-animated">
+  <article class="kpi-card hb-kpi-card hb-kpi-danger animate-slide-up">
+    <span class="kpi-value">{{ health_stats.missed_sessions }}</span>
+    <span class="kpi-label">Missed follow-ups</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up" style="animation-delay: 0.06s">
+    <span class="kpi-value">{{ health_stats.upcoming_sessions }}</span>
+    <span class="kpi-label">Sessions coming up</span>
+  </article>
+  <article class="kpi-card hb-kpi-card hb-kpi-accent animate-slide-up" style="animation-delay: 0.12s">
+    <span class="kpi-value">{{ health_stats.pending_referrals }}</span>
+    <span class="kpi-label">Open referrals</span>
+  </article>
+</section>
+{% endif %}
+
+<section class="dashboard-actions animate-slide-up" style="animation-delay: 0.2s">
+  <article class="card hb-card card-actions hb-dashboard-actions">
+    <h2>Quick actions</h2>
+    <div class="hb-action-buttons">
+      <a href="{% url 'cases:list' %}" class="btn btn-primary hb-btn-primary">View cases</a>
+      <a href="{% url 'cases:activity' %}" class="btn btn-outline-primary">Activity log</a>
+      {% if user.role == 'teacher' or user.role == 'platform_admin' %}
+      <a href="{% url 'cases:intake' %}" class="btn btn-outline-primary">Add a new case</a>
+      <a href="{% url 'cases:import' %}" class="btn btn-outline-primary">Import from file</a>
+      {% endif %}
+      {% if user.role == 'counselor' %}
+      <a href="{% url 'cases:intervention_list' %}" class="btn btn-outline-primary">Priority list</a>
+      <a href="{% url 'health:follow_up_list' %}" class="btn btn-outline-primary">Follow-up sessions</a>
+      <a href="{% url 'cases:risk_policy' %}" class="btn btn-outline-primary">Alert levels</a>
+      {% elif user.role == 'platform_admin' %}
+      <a href="{% url 'cases:intervention_list' %}" class="btn btn-outline-primary">Priority list</a>
+      <a href="{% url 'health:follow_up_list' %}" class="btn btn-outline-primary">Follow-up sessions</a>
+      {% endif %}
+      {% if user.is_platform_admin %}
+      <a href="{% url 'core:insights' %}" class="btn btn-outline-primary">
+        <i class="bi bi-graph-up-arrow me-1"></i>Platform insights
+      </a>
+      <a href="{% url 'core:export_platform_pdf' %}" class="hb-export-btn hb-export-btn-platform">
+        <i class="bi bi-file-pdf" aria-hidden="true"></i><span>Platform report (PDF)</span>
+      </a>
+      <a href="{% url 'accounts:staff_directory' %}" class="btn btn-outline-primary">Staff directory</a>
+      <a href="{% url 'accounts:provision_user' %}" class="btn btn-outline-primary">Add staff account</a>
+      {% endif %}
+    </div>
+  </article>
+</section>
+
+{% endblock %}

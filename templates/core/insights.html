@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Platform insights — {{ platform_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/insights.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hb-insights-hero animate-fade-in">
+  <div class="hb-insights-hero-bg" style="background-image: url('{{ school_hero.image }}');"></div>
+  <div class="hb-insights-hero-overlay"></div>
+  <div class="hb-insights-hero-content">
+    <h1>National Youth Support Insights</h1>
+    <p class="lead">Live statistics from cases, school signals, and counselor actions across Tunisia.</p>
+    <a href="{% url 'core:export_platform_pdf' %}" class="hb-insights-export-btn">
+      <i class="bi bi-file-pdf" aria-hidden="true"></i><span>Download platform report (PDF)</span>
+    </a>
+  </div>
+</section>
+
+<section class="hb-insights-kpi-grid">
+  <article class="hb-insight-kpi hb-insight-kpi-teal animate-slide-up" data-count="{{ insights.kpis.total_cases }}">
+    <div class="hb-insight-kpi-icon"><i class="bi bi-folder2-open"></i></div>
+    <span class="hb-insight-kpi-value" data-target="{{ insights.kpis.total_cases }}">{{ insights.kpis.total_cases }}</span>
+    <span class="hb-insight-kpi-label">Total cases</span>
+    <span class="hb-insight-kpi-detail">{{ insights.kpis.new_last_30_days }} new in last 30 days</span>
+  </article>
+  <article class="hb-insight-kpi hb-insight-kpi-danger animate-slide-up" style="animation-delay: 0.05s" data-count="{{ insights.kpis.high_risk_cases }}">
+    <div class="hb-insight-kpi-icon"><i class="bi bi-exclamation-triangle"></i></div>
+    <span class="hb-insight-kpi-value" data-target="{{ insights.kpis.high_risk_cases }}">{{ insights.kpis.high_risk_cases }}</span>
+    <span class="hb-insight-kpi-label">High concern</span>
+    <span class="hb-insight-kpi-detail">{{ insights.kpis.high_risk_pct }}% of all cases</span>
+  </article>
+  <article class="hb-insight-kpi hb-insight-kpi-accent animate-slide-up" style="animation-delay: 0.1s">
+    <div class="hb-insight-kpi-icon"><i class="bi bi-percent"></i></div>
+    <span class="hb-insight-kpi-value" data-target="{{ insights.kpis.avg_attendance }}" data-decimals="1">{{ insights.kpis.avg_attendance }}</span>
+    <span class="hb-insight-kpi-label">Avg attendance</span>
+    <span class="hb-insight-kpi-detail">Platform-wide school engagement</span>
+  </article>
+  <article class="hb-insight-kpi hb-insight-kpi-teal animate-slide-up" style="animation-delay: 0.15s">
+    <div class="hb-insight-kpi-icon"><i class="bi bi-graph-up"></i></div>
+    <span class="hb-insight-kpi-value" data-target="{{ insights.kpis.completion_rate }}" data-decimals="1" data-suffix="%">{{ insights.kpis.completion_rate }}%</span>
+    <span class="hb-insight-kpi-label">Follow-through rate</span>
+    <span class="hb-insight-kpi-detail">Reached follow-up or closed</span>
+  </article>
+  <article class="hb-insight-kpi hb-insight-kpi-muted animate-slide-up" style="animation-delay: 0.2s">
+    <div class="hb-insight-kpi-icon"><i class="bi bi-calendar-x"></i></div>
+    <span class="hb-insight-kpi-value" data-target="{{ insights.kpis.avg_missed_days }}" data-decimals="1">{{ insights.kpis.avg_missed_days }}</span>
+    <span class="hb-insight-kpi-label">Avg days missed</span>
+    <span class="hb-insight-kpi-detail">{{ insights.kpis.declining_grades_pct }}% with declining grades</span>
+  </article>
+  <article class="hb-insight-kpi hb-insight-kpi-success animate-slide-up" style="animation-delay: 0.25s">
+    <div class="hb-insight-kpi-icon"><i class="bi bi-check2-circle"></i></div>
+    <span class="hb-insight-kpi-value" data-target="{{ insights.ai_stats.approval_rate }}" data-decimals="1" data-suffix="%">{{ insights.ai_stats.approval_rate }}%</span>
+    <span class="hb-insight-kpi-label">AI draft approval</span>
+    <span class="hb-insight-kpi-detail">{{ insights.ai_stats.approved }} approved · {{ insights.ai_stats.rejected }} rejected</span>
+  </article>
+</section>
+
+<div class="hb-insights-grid">
+  <article class="hb-insight-card hb-insight-card-wide hb-chart-card">
+    <header class="hb-insight-card-header">
+      <h2><i class="bi bi-map me-2"></i>Cases by governorate</h2>
+      <p class="text-muted small mb-0">Click a bar to open cases in that governorate</p>
+    </header>
+    <div class="hb-chart-wrap hb-chart-tall">
+      <canvas id="chart-governorates" aria-label="Cases by governorate bar chart"></canvas>
+    </div>
+    <div class="hb-chart-legend" id="legend-governorates"></div>
+  </article>
+
+  <article class="hb-insight-card hb-chart-card">
+    <header class="hb-insight-card-header">
+      <h2><i class="bi bi-pie-chart me-2"></i>Concern levels</h2>
+      <p class="text-muted small mb-0">Risk engine classification across all open &amp; closed cases</p>
+    </header>
+    <div class="hb-chart-wrap hb-chart-square">
+      <canvas id="chart-risk" aria-label="Risk level distribution"></canvas>
+    </div>
+    <ul class="hb-risk-legend">
+      {% for item in insights.risk_distribution %}
+      <li><span class="hb-risk-dot" style="background: {{ item.color }}"></span>{{ item.label }} <strong>{{ item.count }}</strong></li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <article class="hb-insight-card hb-chart-card">
+    <header class="hb-insight-card-header">
+      <h2><i class="bi bi-funnel me-2"></i>Workflow pipeline</h2>
+      <p class="text-muted small mb-0">How cases move from intake to closure</p>
+    </header>
+    <div class="hb-chart-wrap">
+      <canvas id="chart-workflow" aria-label="Case workflow funnel"></canvas>
+    </div>
+  </article>
+
+  <article class="hb-insight-card hb-insight-card-wide hb-chart-card">
+    <header class="hb-insight-card-header">
+      <h2><i class="bi bi-graph-up me-2"></i>Monthly intakes</h2>
+      <p class="text-muted small mb-0">New cases recorded over the last 12 months</p>
+    </header>
+    <div class="hb-chart-wrap">
+      <canvas id="chart-intakes" aria-label="Monthly case intakes"></canvas>
+    </div>
+  </article>
+
+  <article class="hb-insight-card hb-chart-card">
+    <header class="hb-insight-card-header">
+      <h2><i class="bi bi-mortarboard me-2"></i>Attendance by region</h2>
+      <p class="text-muted small mb-0">Average attendance rate per governorate (%)</p>
+    </header>
+    <div class="hb-chart-wrap hb-chart-tall">
+      <canvas id="chart-attendance" aria-label="Attendance by governorate"></canvas>
+    </div>
+  </article>
+
+  <article class="hb-insight-card hb-chart-card">
+    <header class="hb-insight-card-header">
+      <h2><i class="bi bi-activity me-2"></i>Activity (30 days)</h2>
+      <p class="text-muted small mb-0">Case events logged this month</p>
+    </header>
+    <div class="hb-chart-wrap">
+      <canvas id="chart-activity" aria-label="Activity by event type"></canvas>
+    </div>
+  </article>
+</div>
+
+<section class="hb-regional-spotlight animate-slide-up">
+  <header class="hb-section-header">
+    <h2><i class="bi bi-geo-alt me-2"></i>Regional spotlight</h2>
+    <p>Each governorate with active cases — click a card to open its case list</p>
+  </header>
+  <div class="hb-regional-grid">
+    {% for gov in insights.governorate_breakdown %}
+    <a href="{% url 'cases:list' %}?governorate={{ gov.code }}" class="hb-regional-card hb-regional-card-link" title="View {{ gov.total }} case{{ gov.total|pluralize }} in {{ gov.label }}">
+      <div class="hb-regional-img-wrap">
+        <img src="{{ gov.image }}" alt="{{ gov.label }}" class="hb-regional-img" loading="lazy"
+             onerror="this.onerror=null;this.src='https://picsum.photos/seed/hope-{{ gov.code }}/800/450';">
+        <div class="hb-regional-img-overlay"></div>
+        <span class="hb-regional-badge">{{ gov.total }} case{{ gov.total|pluralize }}</span>
+        <span class="hb-regional-view-hint"><i class="bi bi-arrow-right-circle me-1"></i>View cases</span>
+      </div>
+      <div class="hb-regional-body">
+        <h3>{{ gov.label }}</h3>
+        <p class="hb-regional-tagline">{{ gov.tagline }}</p>
+        <dl class="hb-regional-stats">
+          <div><dt>High concern</dt><dd>{{ gov.high_risk }} ({{ gov.high_risk_pct }}%)</dd></div>
+          <div><dt>Still open</dt><dd>{{ gov.open }}</dd></div>
+          <div><dt>Avg risk score</dt><dd>{{ gov.avg_risk_score }}/100</dd></div>
+          <div><dt>Share of platform</dt><dd>{{ gov.share_pct }}%</dd></div>
+        </dl>
+      </div>
+    </a>
+    {% empty %}
+    <p class="text-muted">No regional data yet — cases will appear here as they are recorded.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="hb-insights-bottom-grid animate-slide-up">
+  <article class="hb-insight-mini-card">
+    <h3><i class="bi bi-people me-2"></i>Staff on platform</h3>
+    <ul class="hb-staff-list">
+      <li><span>Teachers</span><strong>{{ insights.staff.teachers }}</strong></li>
+      <li><span>Counselors</span><strong>{{ insights.staff.counselors }}</strong></li>
+      <li><span>Platform admins</span><strong>{{ insights.staff.admins }}</strong></li>
+    </ul>
+  </article>
+  <article class="hb-insight-mini-card">
+    <h3><i class="bi bi-heart-pulse me-2"></i>Health &amp; referrals</h3>
+    <ul class="hb-staff-list">
+      <li><span>Missed follow-ups</span><strong>{{ insights.health_stats.missed_sessions }}</strong></li>
+      <li><span>Upcoming sessions</span><strong>{{ insights.health_stats.upcoming }}</strong></li>
+      <li><span>Pending referrals</span><strong>{{ insights.health_stats.pending_referrals }}</strong></li>
+    </ul>
+  </article>
+  <article class="hb-insight-mini-card">
+    <h3><i class="bi bi-stars me-2"></i>Support plan assistant</h3>
+    <ul class="hb-staff-list">
+      <li><span>Total drafts</span><strong>{{ insights.ai_stats.total }}</strong></li>
+      <li><span>AI-generated</span><strong>{{ insights.ai_stats.llm_generated }}</strong></li>
+      <li><span>Awaiting review</span><strong>{{ insights.ai_stats.draft }}</strong></li>
+    </ul>
+  </article>
+  <article class="hb-insight-mini-card">
+    <h3><i class="bi bi-shield-check me-2"></i>Security (30 days)</h3>
+    <ul class="hb-staff-list">
+      <li><span>Audit events</span><strong>{{ insights.audit_summary.total_events }}</strong></li>
+      <li><span>Successful logins</span><strong>{{ insights.audit_summary.logins }}</strong></li>
+      <li><span>Blocked / failed</span><strong>{{ insights.audit_summary.blocked|add:insights.audit_summary.failures }}</strong></li>
+    </ul>
+  </article>
+</section>
+
+{{ insights|json_script:"insights-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/insights.js' %}?v=3"></script>
+{% endblock %}

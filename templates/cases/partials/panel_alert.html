@@ -1,0 +1,6 @@
+{% if panel_alert %}
+<div class="hb-panel-alert alert alert-{{ panel_alert.level }} alert-dismissible fade show mb-3" role="alert">
+  {{ panel_alert.message }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}

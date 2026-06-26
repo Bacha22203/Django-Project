@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}Missed sessions — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+
+  <div>
+
+    <h1><i class="bi bi-calendar-heart text-primary-custom me-2"></i>Follow-up sessions</h1>
+
+    <p class="lead mb-0">Counselling and health appointments linked to student cases.</p>
+
+  </div>
+
+  <form method="post" class="hb-scan-form">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="action" value="scan_missed">
+
+    <button type="submit" class="btn btn-outline-primary hb-btn-scan">
+
+      <i class="bi bi-radar me-1"></i>Check for missed sessions
+
+    </button>
+
+  </form>
+
+</section>
+
+
+
+<section class="kpi-row hb-kpi-row">
+
+  <article class="kpi-card hb-kpi-card hb-kpi-danger animate-slide-up">
+
+    <span class="kpi-value">{{ stats.missed_sessions }}</span>
+
+    <span class="kpi-label"><i class="bi bi-exclamation-circle me-1"></i>Missed sessions</span>
+
+  </article>
+
+  <article class="kpi-card hb-kpi-card hb-kpi-teal animate-slide-up" style="animation-delay: 0.05s">
+
+    <span class="kpi-value">{{ stats.upcoming_sessions }}</span>
+
+    <span class="kpi-label"><i class="bi bi-calendar-check me-1"></i>Upcoming</span>
+
+  </article>
+
+  <article class="kpi-card hb-kpi-card hb-kpi-accent animate-slide-up" style="animation-delay: 0.1s">
+
+    <span class="kpi-value">{{ stats.pending_referrals }}</span>
+
+    <span class="kpi-label"><i class="bi bi-arrow-left-right me-1"></i>Pending referrals</span>
+
+  </article>
+
+</section>
+
+
+
+<div class="card hb-card table-card animate-slide-up" style="animation-delay: 0.15s">
+
+  <div class="table-responsive">
+
+    <table class="table table-hover hb-table mb-0">
+
+      <thead>
+
+        <tr>
+
+          <th>Case</th>
+
+          <th>Date & time</th>
+
+          <th>Status</th>
+
+          <th>Reminder</th>
+
+          <th></th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {% for appt in appointments %}
+
+        <tr>
+
+          <td><strong>{{ appt.case.case_code }}</strong><br><span class="text-muted small">{{ appt.case.pseudonym }}</span></td>
+
+          <td>{{ appt.scheduled_at }}</td>
+
+          <td>
+
+            <span class="badge {% if appt.status == 'missed' %}bg-danger{% elif appt.status == 'attended' %}bg-success{% else %}bg-secondary{% endif %}">
+
+              {{ appt.get_status_display }}
+
+            </span>
+
+          </td>
+
+          <td>{% if appt.reminder_sent %}<span class="text-success"><i class="bi bi-check-circle"></i> Sent</span>{% else %}—{% endif %}</td>
+
+          <td><a href="{% url 'cases:detail' appt.case.case_code %}" class="btn btn-sm btn-outline-primary">Open case</a></td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr><td colspan="5" class="text-center text-muted py-4">No follow-up sessions scheduled yet.</td></tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+
+
+<aside class="hb-info-callout mt-4 animate-fade-in">
+
+  <h3 class="h6"><i class="bi bi-info-circle me-2"></i>What is a cross-sector referral?</h3>
+
+  <p class="mb-0 small">When school support alone is not enough, a counselor sends the case to <strong>health & counselling</strong> or <strong>digital wellbeing</strong> teams. That handoff is logged on the case timeline — see <a href="{% url 'health:referrals_list' %}">Open referrals</a>.</p>
+
+</aside>
+
+{% endblock %}
+
+

@@ -1,0 +1,50 @@
+<div id="case-records" hx-swap-oob="true">
+  {% if interventions %}
+  <section class="section-block">
+    <h2>Planned support</h2>
+    <ul class="intervention-list">
+      {% for item in interventions %}
+      <li>
+        <strong>#{{ item.priority_order }} — {{ item.title }}</strong>
+        <p>{{ item.explanation }}</p>
+        <p class="muted small">{{ item.created_by.email }} · {{ item.created_at }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if referrals %}
+  <section class="section-block">
+    <h2>Referrals</h2>
+    <ul class="intervention-list">
+      {% for ref in referrals %}
+      <li>
+        <strong>{{ ref.get_to_sector_display }}</strong> — {{ ref.get_status_display }}
+        <p>{{ ref.reason }}</p>
+        <p class="muted small">{{ ref.created_at }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if appointments %}
+  <section class="section-block">
+    <h2>Follow-up sessions</h2>
+    <ul class="intervention-list">
+      {% for appt in appointments %}
+      <li>
+        <strong>{{ appt.scheduled_at }}</strong> — {{ appt.get_status_display }}
+        {% if appt.reminder_sent %}<span class="risk-pill risk-medium">Reminder sent</span>{% endif %}
+        {% if can_counsel and appt.status != 'attended' %}
+        <div id="panel-appt-{{ appt.pk }}">
+          {% include "cases/partials/panel_appt_status.html" with appt=appt %}
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>

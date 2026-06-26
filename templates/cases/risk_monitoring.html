@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}Risk monitoring — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header">
+
+  <h1><i class="bi bi-graph-up-arrow text-primary-custom me-2"></i>Risk monitoring</h1>
+
+  <p class="lead">Open cases by concern level — {{ total_open }} active on file.</p>
+
+</section>
+
+
+
+<div class="row g-4">
+
+  <div class="col-md-6">
+
+    <article class="card hb-card hb-card-danger-border animate-slide-up">
+
+      <div class="card-header hb-card-header bg-danger-subtle">
+
+        <h2 class="h5 mb-0 text-danger"><i class="bi bi-exclamation-triangle me-2"></i>High concern</h2>
+
+      </div>
+
+      <ul class="list-group list-group-flush">
+
+        {% for case in high_cases %}
+
+        <li class="list-group-item d-flex justify-content-between align-items-center hb-list-item">
+
+          <div>
+
+            <strong>{{ case.case_code }}</strong> · {{ case.pseudonym }}
+
+            <br><span class="small text-muted">Score {{ case.risk_score }}/100</span>
+
+          </div>
+
+          <a href="{% url 'cases:detail' case.case_code %}" class="btn btn-sm btn-outline-danger">Open</a>
+
+        </li>
+
+        {% empty %}
+
+        <li class="list-group-item text-muted">No high-concern cases right now.</li>
+
+        {% endfor %}
+
+      </ul>
+
+    </article>
+
+  </div>
+
+  <div class="col-md-6">
+
+    <article class="card hb-card hb-card-warning-border animate-slide-up" style="animation-delay: 0.08s">
+
+      <div class="card-header hb-card-header bg-warning-subtle">
+
+        <h2 class="h5 mb-0 text-warning-emphasis"><i class="bi bi-flag me-2"></i>Moderate concern</h2>
+
+      </div>
+
+      <ul class="list-group list-group-flush">
+
+        {% for case in medium_cases %}
+
+        <li class="list-group-item d-flex justify-content-between align-items-center hb-list-item">
+
+          <div>
+
+            <strong>{{ case.case_code }}</strong> · {{ case.pseudonym }}
+
+            <br><span class="small text-muted">Score {{ case.risk_score }}/100</span>
+
+          </div>
+
+          <a href="{% url 'cases:detail' case.case_code %}" class="btn btn-sm btn-outline-warning">Open</a>
+
+        </li>
+
+        {% empty %}
+
+        <li class="list-group-item text-muted">No moderate-concern cases.</li>
+
+        {% endfor %}
+
+      </ul>
+
+    </article>
+
+  </div>
+
+</div>
+
+
+
+<p class="text-muted mt-3 animate-fade-in"><i class="bi bi-check-circle text-success me-1"></i>{{ low_count }} low-concern case(s) — use <a href="{% url 'cases:list' %}">All cases</a> to filter.</p>
+
+{% endblock %}
+
+

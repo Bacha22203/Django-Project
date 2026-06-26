@@ -1,0 +1,118 @@
+case_code,pseudonym,age,governorate,status,risk_level,risk_score,school_name,created_at
+YTH-SID-0009,STU-SID-300,18,sidi_bouzid,new,low,40,ESPRIT,2026-06-07T14:46:10.226630+00:00
+YTH-KAS-0012,STU-KAS-300,18,kasserine,new,high,80,esprit,2026-06-07T14:34:01.146480+00:00
+YTH-BEJ-0008,STU-BEJ-055,11,beja,in_review,low,15,Beja North Middle School,2026-05-31T23:58:33.649517+00:00
+YTH-SIL-0018,STU-SIL-054,14,siliana,new,low,0,Siliana High School,2026-05-31T23:58:33.645126+00:00
+YTH-MAH-0009,STU-MAH-053,11,mahdia,new,low,15,Borj Erras Middle School,2026-05-31T23:58:33.639754+00:00
+YTH-KAS-0011,STU-KAS-052,12,kasserine,new,low,0,Ezzouhour High School,2026-05-31T23:58:33.635153+00:00
+YTH-GAF-0025,STU-GAF-051,16,gafsa,new,low,0,Redeyef High School,2026-05-31T23:58:33.630097+00:00
+YTH-BEJ-0007,STU-BEJ-050,15,beja,new,low,0,8 May 1945 High School,2026-05-31T23:58:33.624583+00:00
+YTH-GAF-0024,STU-GAF-049,10,gafsa,new,low,25,Metlaoui Middle School,2026-05-31T23:58:33.619909+00:00
+YTH-SID-0008,STU-SID-048,18,sidi_bouzid,new,low,25,Meknassi High School,2026-05-31T23:58:33.615427+00:00
+YTH-LE_-0012,STU-LE_-047,14,le_kef,new,low,0,El Kef High School,2026-05-31T23:58:33.610948+00:00
+YTH-JEN-0011,STU-JEN-046,14,jendouba,new,low,0,Jendouba South High School,2026-05-31T23:58:33.606052+00:00
+YTH-BEJ-0006,STU-BEJ-045,11,beja,new,low,25,8 May 1945 High School,2026-05-31T23:58:33.601402+00:00
+YTH-GAF-0023,STU-GAF-044,10,gafsa,new,low,0,Redeyef High School,2026-05-31T23:58:33.594675+00:00
+YTH-SIL-0017,STU-SIL-043,14,siliana,new,low,15,Siliana High School,2026-05-31T23:58:33.588023+00:00
+YTH-GAF-0022,STU-GAF-042,13,gafsa,new,low,0,Redeyef High School,2026-05-31T23:58:33.581741+00:00
+YTH-SIL-0016,STU-SIL-041,11,siliana,new,low,0,Siliana High School,2026-05-31T23:58:33.575544+00:00
+YTH-SIL-0015,STU-SIL-040,13,siliana,new,low,0,Bourouis Middle School,2026-05-31T23:58:33.569164+00:00
+YTH-KAI-0013,STU-KAI-039,16,kairouan,new,low,15,Kairouan Central High School,2026-05-31T23:58:33.562403+00:00
+YTH-KAI-0012,STU-KAI-038,13,kairouan,new,low,40,2 Mars Middle School,2026-05-31T23:58:33.556213+00:00
+YTH-GAF-0021,STU-GAF-037,12,gafsa,new,low,15,Gafsa South High School,2026-05-31T23:58:33.549838+00:00
+YTH-GAF-0020,STU-GAF-036,10,gafsa,new,low,15,Redeyef High School,2026-05-31T23:58:33.543357+00:00
+YTH-GAF-0019,STU-GAF-035,17,gafsa,new,low,40,Gafsa South High School,2026-05-31T23:58:33.537445+00:00
+YTH-LE_-0011,STU-LE_-034,10,le_kef,new,low,0,Dahmani Middle School,2026-05-31T23:58:33.531627+00:00
+YTH-MAH-0008,STU-MAH-033,16,mahdia,new,low,0,Borj Erras Middle School,2026-05-31T23:58:33.524619+00:00
+YTH-GAF-0018,STU-GAF-032,11,gafsa,new,low,25,Gafsa South High School,2026-05-31T23:58:33.514760+00:00
+YTH-LE_-0010,STU-LE_-031,12,le_kef,new,low,0,Dahmani Middle School,2026-05-31T23:58:33.506115+00:00
+YTH-LE_-0009,STU-LE_-030,15,le_kef,new,low,15,El Kef High School,2026-05-31T23:58:33.496879+00:00
+YTH-LE_-0008,STU-LE_-029,17,le_kef,new,low,0,Tajerouine High School,2026-05-31T23:58:33.485930+00:00
+YTH-SID-0007,STU-SID-028,16,sidi_bouzid,new,low,0,Sidi Bouzid High School,2026-05-31T23:58:33.480309+00:00
+YTH-SID-0006,STU-SID-027,13,sidi_bouzid,new,low,0,Meknassi High School,2026-05-31T23:58:33.475171+00:00
+YTH-KAS-0010,STU-KAS-026,13,kasserine,new,low,25,Kasserine Central High School,2026-05-31T23:58:33.469309+00:00
+YTH-SIL-0014,STU-SIL-025,10,siliana,new,low,0,Makthar High School,2026-05-31T23:58:33.463515+00:00
+YTH-LE_-0007,STU-LE_-024,15,le_kef,new,low,25,Dahmani Middle School,2026-05-31T23:58:33.458271+00:00
+YTH-GAF-0017,STU-GAF-023,16,gafsa,new,low,0,Gafsa South High School,2026-05-31T23:58:33.452243+00:00
+YTH-SID-0005,STU-SID-022,11,sidi_bouzid,new,low,0,Meknassi High School,2026-05-31T23:58:33.446801+00:00
+YTH-KAI-0011,STU-KAI-021,15,kairouan,new,low,25,2 Mars Middle School,2026-05-31T23:58:33.441559+00:00
+YTH-SIL-0013,STU-SIL-020,12,siliana,new,low,0,Makthar High School,2026-05-31T23:58:33.436116+00:00
+YTH-MAH-0007,STU-MAH-019,18,mahdia,new,low,0,Taher Sfar High School,2026-05-31T23:58:33.431054+00:00
+YTH-KAI-0010,STU-KAI-018,14,kairouan,new,low,15,2 Mars Middle School,2026-05-31T23:58:33.425962+00:00
+YTH-GAF-0016,STU-GAF-017,14,gafsa,new,medium,55,Redeyef High School,2026-05-31T23:58:33.420039+00:00
+YTH-MAH-0006,STU-MAH-016,16,mahdia,new,medium,55,Mahdia City High School,2026-05-31T23:58:33.414890+00:00
+YTH-JEN-0010,STU-JEN-015,12,jendouba,new,medium,55,Jendouba South High School,2026-05-31T23:58:33.409837+00:00
+YTH-JEN-0009,STU-JEN-014,18,jendouba,new,low,40,Jendouba South High School,2026-05-31T23:58:33.404168+00:00
+YTH-SIL-0012,STU-SIL-013,13,siliana,new,low,40,Makthar High School,2026-05-31T23:58:33.398281+00:00
+YTH-KAS-0009,STU-KAS-012,13,kasserine,new,high,80,Kasserine Central High School,2026-05-31T23:58:33.391702+00:00
+YTH-JEN-0008,STU-JEN-011,12,jendouba,new,low,40,Ain Draham Middle School,2026-05-31T23:58:33.384707+00:00
+YTH-SIL-0011,STU-SIL-010,13,siliana,new,low,40,Makthar High School,2026-05-31T23:58:33.378046+00:00
+YTH-JEN-0007,STU-JEN-009,11,jendouba,new,low,25,Ain Draham Middle School,2026-05-31T23:58:33.371015+00:00
+YTH-KAI-0009,STU-KAI-008,10,kairouan,new,medium,50,Kairouan Central High School,2026-05-31T23:58:33.364444+00:00
+YTH-GAF-0015,STU-GAF-007,14,gafsa,new,medium,65,Redeyef High School,2026-05-31T23:58:33.357534+00:00
+YTH-BEJ-0005,STU-BEJ-006,10,beja,new,medium,55,Beja Central High School,2026-05-31T23:58:33.350881+00:00
+YTH-SIL-0010,STU-SIL-005,11,siliana,new,medium,50,Siliana High School,2026-05-31T23:58:33.343223+00:00
+YTH-KAS-0008,STU-KAS-004,12,kasserine,new,high,80,Ezzouhour High School,2026-05-31T23:58:33.336923+00:00
+YTH-KAS-0007,STU-KAS-003,18,kasserine,new,high,70,Kasserine Central High School,2026-05-31T23:58:33.329823+00:00
+YTH-GAF-0014,STU-GAF-002,11,gafsa,new,low,40,Redeyef High School,2026-05-31T23:58:33.322383+00:00
+YTH-KAI-0008,STU-KAI-001,10,kairouan,new,medium,55,Kairouan Central High School,2026-05-31T23:58:33.307604+00:00
+YTH-BEJ-0004,STU-BEJ-055,11,beja,intervention,low,15,Beja North Middle School,2026-05-30T16:06:34.319223+00:00
+YTH-SIL-0009,STU-SIL-054,14,siliana,new,low,0,Siliana High School,2026-05-30T16:06:34.312716+00:00
+YTH-MAH-0005,STU-MAH-053,11,mahdia,new,low,15,Borj Erras Middle School,2026-05-30T16:06:34.305956+00:00
+YTH-KAS-0006,STU-KAS-052,12,kasserine,follow_up,low,0,Ezzouhour High School,2026-05-30T16:06:34.299728+00:00
+YTH-GAF-0013,STU-GAF-051,16,gafsa,new,low,0,Redeyef High School,2026-05-30T16:06:34.293825+00:00
+YTH-BEJ-0003,STU-BEJ-050,15,beja,new,low,0,8 May 1945 High School,2026-05-30T16:06:34.287440+00:00
+YTH-GAF-0012,STU-GAF-049,10,gafsa,new,low,25,Metlaoui Middle School,2026-05-30T16:06:34.281644+00:00
+YTH-SID-0004,STU-SID-048,18,sidi_bouzid,new,low,25,Meknassi High School,2026-05-30T16:06:34.275050+00:00
+YTH-LE_-0006,STU-LE_-047,14,le_kef,new,low,0,El Kef High School,2026-05-30T16:06:34.268988+00:00
+YTH-JEN-0006,STU-JEN-046,14,jendouba,new,low,0,Jendouba South High School,2026-05-30T16:06:34.262487+00:00
+YTH-BEJ-0002,STU-BEJ-045,11,beja,new,low,25,8 May 1945 High School,2026-05-30T16:06:34.255729+00:00
+YTH-GAF-0011,STU-GAF-044,10,gafsa,new,low,0,Redeyef High School,2026-05-30T16:06:34.249299+00:00
+YTH-SIL-0008,STU-SIL-043,14,siliana,new,low,15,Siliana High School,2026-05-30T16:06:34.242372+00:00
+YTH-GAF-0010,STU-GAF-042,13,gafsa,new,low,0,Redeyef High School,2026-05-30T16:06:34.235987+00:00
+YTH-SIL-0007,STU-SIL-041,11,siliana,new,low,0,Siliana High School,2026-05-30T16:06:34.229177+00:00
+YTH-SIL-0006,STU-SIL-040,13,siliana,new,low,0,Bourouis Middle School,2026-05-30T16:06:34.222575+00:00
+YTH-KAI-0007,STU-KAI-039,16,kairouan,new,low,15,Kairouan Central High School,2026-05-30T16:06:34.216387+00:00
+YTH-KAI-0006,STU-KAI-038,13,kairouan,new,low,40,2 Mars Middle School,2026-05-30T16:06:34.209799+00:00
+YTH-GAF-0009,STU-GAF-037,12,gafsa,new,low,15,Gafsa South High School,2026-05-30T16:06:34.203877+00:00
+YTH-GAF-0008,STU-GAF-036,10,gafsa,new,low,15,Redeyef High School,2026-05-30T16:06:34.197444+00:00
+YTH-GAF-0007,STU-GAF-035,17,gafsa,new,low,40,Gafsa South High School,2026-05-30T16:06:34.191055+00:00
+YTH-LE_-0005,STU-LE_-034,10,le_kef,new,low,0,Dahmani Middle School,2026-05-30T16:06:34.184027+00:00
+YTH-MAH-0004,STU-MAH-033,16,mahdia,new,low,0,Borj Erras Middle School,2026-05-30T16:06:34.176827+00:00
+YTH-GAF-0006,STU-GAF-032,11,gafsa,new,low,25,Gafsa South High School,2026-05-30T16:06:34.170386+00:00
+YTH-LE_-0004,STU-LE_-031,12,le_kef,new,low,0,Dahmani Middle School,2026-05-30T16:06:34.162049+00:00
+YTH-LE_-0003,STU-LE_-030,15,le_kef,new,low,15,El Kef High School,2026-05-30T16:06:34.154966+00:00
+YTH-LE_-0002,STU-LE_-029,17,le_kef,new,low,0,Tajerouine High School,2026-05-30T16:06:34.147278+00:00
+YTH-SID-0003,STU-SID-028,16,sidi_bouzid,new,low,0,Sidi Bouzid High School,2026-05-30T16:06:34.140322+00:00
+YTH-SID-0002,STU-SID-027,13,sidi_bouzid,new,low,0,Meknassi High School,2026-05-30T16:06:34.133208+00:00
+YTH-KAS-0005,STU-KAS-026,13,kasserine,new,low,25,Kasserine Central High School,2026-05-30T16:06:34.125903+00:00
+YTH-SIL-0005,STU-SIL-025,10,siliana,new,low,0,Makthar High School,2026-05-30T16:06:34.118736+00:00
+YTH-LE_-0001,STU-LE_-024,15,le_kef,new,low,25,Dahmani Middle School,2026-05-30T16:06:34.111304+00:00
+YTH-GAF-0005,STU-GAF-023,16,gafsa,new,low,0,Gafsa South High School,2026-05-30T16:06:34.104423+00:00
+YTH-SID-0001,STU-SID-022,11,sidi_bouzid,new,low,0,Meknassi High School,2026-05-30T16:06:34.096174+00:00
+YTH-KAI-0005,STU-KAI-021,15,kairouan,new,low,25,2 Mars Middle School,2026-05-30T16:06:34.089046+00:00
+YTH-SIL-0004,STU-SIL-020,12,siliana,new,low,0,Makthar High School,2026-05-30T16:06:34.081857+00:00
+YTH-MAH-0003,STU-MAH-019,18,mahdia,new,low,0,Taher Sfar High School,2026-05-30T16:06:34.075162+00:00
+YTH-KAI-0004,STU-KAI-018,14,kairouan,new,low,15,2 Mars Middle School,2026-05-30T16:06:34.067393+00:00
+YTH-GAF-0004,STU-GAF-017,14,gafsa,new,medium,55,Redeyef High School,2026-05-30T16:06:34.059958+00:00
+YTH-MAH-0002,STU-MAH-016,16,mahdia,new,medium,55,Mahdia City High School,2026-05-30T16:06:34.052914+00:00
+YTH-JEN-0005,STU-JEN-015,12,jendouba,new,medium,55,Jendouba South High School,2026-05-30T16:06:34.045748+00:00
+YTH-JEN-0004,STU-JEN-014,18,jendouba,new,low,40,Jendouba South High School,2026-05-30T16:06:34.038170+00:00
+YTH-SIL-0003,STU-SIL-013,13,siliana,new,low,40,Makthar High School,2026-05-30T16:06:34.031061+00:00
+YTH-KAS-0004,STU-KAS-012,13,kasserine,new,high,80,Kasserine Central High School,2026-05-30T16:06:34.022914+00:00
+YTH-JEN-0003,STU-JEN-011,12,jendouba,new,low,40,Ain Draham Middle School,2026-05-30T16:06:34.016881+00:00
+YTH-SIL-0002,STU-SIL-010,13,siliana,new,low,40,Makthar High School,2026-05-30T16:06:34.011212+00:00
+YTH-JEN-0002,STU-JEN-009,11,jendouba,new,low,25,Ain Draham Middle School,2026-05-30T16:06:34.002160+00:00
+YTH-KAI-0003,STU-KAI-008,10,kairouan,new,medium,50,Kairouan Central High School,2026-05-30T16:06:33.995441+00:00
+YTH-GAF-0003,STU-GAF-007,14,gafsa,new,medium,65,Redeyef High School,2026-05-30T16:06:33.988840+00:00
+YTH-BEJ-0001,STU-BEJ-006,10,beja,new,medium,55,Beja Central High School,2026-05-30T16:06:33.982186+00:00
+YTH-SIL-0001,STU-SIL-005,11,siliana,new,medium,50,Siliana High School,2026-05-30T16:06:33.975439+00:00
+YTH-KAS-0003,STU-KAS-004,12,kasserine,new,high,80,Ezzouhour High School,2026-05-30T16:06:33.968925+00:00
+YTH-KAS-0002,STU-KAS-003,18,kasserine,new,high,70,Kasserine Central High School,2026-05-30T16:06:33.962142+00:00
+YTH-GAF-0002,STU-GAF-002,11,gafsa,new,low,40,Redeyef High School,2026-05-30T16:06:33.954751+00:00
+YTH-KAI-0002,STU-KAI-001,10,kairouan,new,medium,55,Kairouan Central High School,2026-05-30T16:06:33.939945+00:00
+YTH-GAF-0001,Student-Epsilon-05,12,gafsa,new,high,70,Collège Gafsa Sud,2026-05-30T14:46:01.177161+00:00
+YTH-JEN-0001,Student-Delta-04,16,jendouba,new,high,95,Lycée Jendouba,2026-05-30T14:46:01.169564+00:00
+YTH-MAH-0001,Student-Gamma-03,13,mahdia,new,low,0,École Mahdia Nord,2026-05-30T14:46:01.163542+00:00
+YTH-KAI-0001,Student-Beta-02,15,kairouan,new,low,40,Collège Kairouan Centre,2026-05-30T14:46:01.157113+00:00
+YTH-KAS-0001,Student-Alpha-01,14,kasserine,new,high,95,Lycée Ibn Khaldoun Kasserine,2026-05-30T14:46:01.138161+00:00

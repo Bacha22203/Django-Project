@@ -1,0 +1,25 @@
+<div id="panel-transition">
+  {% include "cases/partials/panel_alert.html" %}
+  <form method="post"
+        hx-post="{% url 'cases:detail' case.case_code %}"
+        hx-target="#panel-transition"
+        hx-swap="outerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="transition">
+    <input type="hidden" name="panel" value="transition">
+    <h3 class="h6 text-uppercase text-muted mb-3">Update status</h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="{{ transition_form.to_status.id_for_label }}">New status</label>
+        {{ transition_form.to_status }}
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="{{ transition_form.reason.id_for_label }}">Reason (optional)</label>
+        {{ transition_form.reason }}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary hb-btn-primary mt-3">
+      <i class="bi bi-check-lg me-1"></i>Save status
+    </button>
+  </form>
+</div>

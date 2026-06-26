@@ -1,0 +1,116 @@
+/* Hope Bridge — export / download action buttons (loaded after Bootstrap) */
+
+.hb-export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #eef7f4 0%, #ffffff 100%);
+  border: 1px solid #d4e0dc;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(13, 107, 92, 0.1);
+}
+
+a.hb-export-btn,
+a.hb-export-btn:link,
+a.hb-export-btn:visited,
+a.hb-export-btn:hover,
+a.hb-export-btn:active,
+a.hb-export-btn:focus {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.25rem !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(13, 107, 92, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+a.hb-export-btn .bi {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+a.hb-export-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+a.hb-export-btn-csv {
+  background: linear-gradient(135deg, #12836f 0%, #067647 100%) !important;
+  color: #ffffff !important;
+}
+
+a.hb-export-btn-pdf {
+  background: linear-gradient(135deg, #d92d20 0%, #b42318 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(180, 35, 24, 0.28) !important;
+}
+
+a.hb-export-btn-pdf:hover {
+  box-shadow: 0 8px 22px rgba(180, 35, 24, 0.34) !important;
+}
+
+a.hb-export-btn-log {
+  background: linear-gradient(135deg, #2a9d8f 0%, #0d6b5c 100%) !important;
+  color: #ffffff !important;
+}
+
+a.hb-export-btn-platform {
+  background: linear-gradient(135deg, #e8a317 0%, #c9870d 100%) !important;
+  color: #1a2e2a !important;
+  box-shadow: 0 4px 14px rgba(232, 163, 23, 0.35) !important;
+}
+
+a.hb-export-btn-case {
+  background: linear-gradient(135deg, #d92d20 0%, #b42318 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(180, 35, 24, 0.28) !important;
+}
+
+/* Insights hero — white pill on photo background */
+.hb-insights-hero .hb-insights-export-btn,
+.hb-insights-hero .hb-insights-export-btn:link,
+.hb-insights-hero .hb-insights-export-btn:visited {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+  padding: 0.7rem 1.35rem !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #b42318 !important;
+  font-weight: 700 !important;
+  font-size: 0.92rem !important;
+  text-decoration: none !important;
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hb-insights-hero .hb-insights-export-btn .bi {
+  font-size: 1.2rem;
+  color: #b42318;
+}
+
+.hb-insights-hero .hb-insights-export-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26) !important;
+  color: #8a1c12 !important;
+}
+
+.hb-action-buttons a.hb-export-btn {
+  margin: 0;
+}

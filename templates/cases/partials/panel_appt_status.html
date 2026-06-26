@@ -1,0 +1,11 @@
+<form method="post" class="inline-status-form mt-2"
+      hx-post="{% url 'cases:detail' case.case_code %}"
+      hx-target="#panel-appt-{{ appt.pk }}"
+      hx-swap="outerHTML">
+  {% csrf_token %}
+  <input type="hidden" name="health_action" value="update_status">
+  <input type="hidden" name="appointment_id" value="{{ appt.pk }}">
+  <input type="hidden" name="panel" value="appt">
+  {{ status_form.status }}
+  <button type="submit" class="btn btn-outline btn-sm">Update</button>
+</form>

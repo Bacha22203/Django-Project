@@ -1,0 +1,153 @@
+<div id="panel-ai-recommendation" class="hb-ai-panel">
+  <div id="ai-rag-loading" class="hb-ai-loading-overlay htmx-indicator" role="status" aria-live="polite" aria-busy="true">
+    <div class="hb-ai-loading-fun">
+      <div class="hb-ai-emoji-orbit" aria-hidden="true">
+        <span class="hb-ai-emoji hb-ai-emoji-1">🧠</span>
+        <span class="hb-ai-emoji hb-ai-emoji-2">✨</span>
+        <span class="hb-ai-emoji hb-ai-emoji-3">📋</span>
+        <span class="hb-ai-emoji hb-ai-emoji-4">💡</span>
+      </div>
+      <p class="hb-ai-loading-message">Preparing a thoughtful support draft…</p>
+      <p class="hb-ai-loading-sub">Almost there — thank you for waiting!</p>
+      <div class="hb-ai-loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  {% if panel_alert %}
+  <div class="alert alert-{{ panel_alert.level }} alert-dismissible fade show mb-3" role="alert">
+    {{ panel_alert.message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endif %}
+
+  <div class="hb-ai-panel-header">
+    <div>
+      <h3 class="hb-ai-title">
+        <i class="bi bi-stars text-warning me-2"></i>Contextual intervention assistant
+      </h3>
+      <p class="hb-ai-subtitle mb-0">
+        Draft support ideas from school guidelines. You review and approve — nothing is official until you say so.
+      </p>
+    </div>
+    {% if show_ai_panel and not ai_recommendation %}
+    <form method="post"
+          action="{% url 'recommendations:generate' case.case_code %}"
+          hx-post="{% url 'recommendations:generate' case.case_code %}"
+          hx-target="#panel-ai-recommendation"
+          hx-swap="outerHTML"
+          hx-indicator="#ai-rag-loading"
+          hx-disabled-elt="find button">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-ai-generate">
+        <span class="btn-ai-label"><i class="bi bi-magic me-2"></i>Generate support draft</span>
+      </button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if not show_ai_panel %}
+  <div class="hb-ai-empty">
+    <i class="bi bi-info-circle me-2"></i>
+    Support drafts are available for moderate and high concern cases that are still open.
+  </div>
+  {% elif ai_recommendation and ai_payload %}
+  <div class="hb-ai-draft-card {% if ai_recommendation.source == 'fallback' %}hb-ai-fallback{% endif %}">
+    <div class="hb-ai-draft-badge-row">
+      <span class="badge hb-ai-badge-draft">Draft — needs your review</span>
+      {% if ai_recommendation.source == 'fallback' %}
+      <span class="badge bg-secondary">{{ ai_recommendation.counselor_source_label }}</span>
+      {% else %}
+      <span class="badge bg-primary-subtle text-primary">{{ ai_recommendation.counselor_source_label }}</span>
+      {% endif %}
+      <span class="text-muted small ms-auto">{{ ai_recommendation.created_at }}</span>
+    </div>
+
+    {% if ai_payload.insufficient_evidence %}
+    <div class="hb-ai-insufficient">
+      <i class="bi bi-shield-exclamation me-2"></i>
+      {{ ai_payload.risk_assessment_summary }}
+    </div>
+    {% else %}
+    <section class="hb-ai-section">
+      <h4><i class="bi bi-clipboard-pulse me-2"></i>Risk summary</h4>
+      <p>{{ ai_payload.risk_assessment_summary }}</p>
+    </section>
+
+    <section class="hb-ai-section">
+      <h4><i class="bi bi-lightbulb me-2"></i>Recommended actions</h4>
+      {% for action in ai_payload.recommended_actions %}
+      <article class="hb-ai-action-card priority-{{ action.priority }}">
+        <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+          <h5 class="mb-1">{{ action.title }}</h5>
+          <span class="badge hb-priority-{{ action.priority }}">{{ action.priority|title }} priority</span>
+        </div>
+        <p class="mb-2">{{ action.description }}</p>
+        {% if action.citations %}
+        <div class="hb-citation-list">
+          {% for cite in action.citations %}
+          <a class="hb-citation-chip"
+             href="{% url 'recommendations:source' %}?file={{ cite.source_file|urlencode }}&page={{ cite.page }}"
+             target="_blank" rel="noopener">
+            <i class="bi bi-file-earmark-pdf"></i>
+            {{ cite.document_name }} · p.{{ cite.page }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="hb-ai-section">
+      <h4><i class="bi bi-chat-left-quote me-2"></i>Why these steps</h4>
+      <p>{{ ai_payload.justification }}</p>
+      {% if ai_payload.overall_citations %}
+      <div class="hb-citation-list">
+        {% for cite in ai_payload.overall_citations %}
+        <a class="hb-citation-chip"
+           href="{% url 'recommendations:source' %}?file={{ cite.source_file|urlencode }}&page={{ cite.page }}"
+           target="_blank" rel="noopener">
+          <i class="bi bi-file-earmark-pdf"></i>
+          {{ cite.document_name }} · p.{{ cite.page }}
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <div class="hb-ai-review-actions">
+      <form method="post"
+            action="{% url 'recommendations:approve' ai_recommendation.pk %}"
+            hx-post="{% url 'recommendations:approve' ai_recommendation.pk %}"
+            hx-target="#panel-ai-recommendation"
+            hx-swap="outerHTML"
+            class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-check2-circle me-1"></i>Approve &amp; save plans
+        </button>
+      </form>
+      <form method="post"
+            action="{% url 'recommendations:reject' ai_recommendation.pk %}"
+            hx-post="{% url 'recommendations:reject' ai_recommendation.pk %}"
+            hx-target="#panel-ai-recommendation"
+            hx-swap="outerHTML"
+            class="hb-ai-reject-form">
+        {% csrf_token %}
+        <input type="text" name="reviewer_notes" class="form-control form-control-sm" placeholder="Optional reason for rejection">
+        <button type="submit" class="btn btn-outline-danger btn-sm">
+          <i class="bi bi-x-lg me-1"></i>Reject draft
+        </button>
+      </form>
+    </div>
+  </div>
+  {% elif show_ai_panel %}
+  <div class="hb-ai-empty">
+    <i class="bi bi-arrow-up-circle me-2"></i>
+    Click <strong>Generate support draft</strong> to prepare a support plan for this student using school guidelines.
+  </div>
+  {% endif %}
+</div>

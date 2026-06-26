@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}{{ case.case_code }} — {{ platform_name }}{% endblock %}
+
+
+
+{% block content %}
+
+<section class="page-header hb-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+
+  <div>
+    <h1>{{ case.case_code }}</h1>
+    <p class="lead mb-0">Student code <strong>{{ case.pseudonym }}</strong> · Age {{ case.age }} · {{ case.get_governorate_display }}</p>
+  </div>
+  <div class="header-actions hb-export-toolbar">
+    <a href="{% url 'cases:export_case_pdf' case.case_code %}" class="hb-export-btn hb-export-btn-case">
+      <i class="bi bi-file-pdf" aria-hidden="true"></i><span>Export PDF report</span>
+    </a>
+  </div>
+
+</section>
+
+
+
+{% if can_counsel %}
+
+{% include "cases/partials/case_workflow_banner.html" %}
+
+{% endif %}
+
+
+
+<div class="dashboard-grid">
+
+  <article class="card hb-card">
+
+    <h2>School information</h2>
+
+    {% if education %}
+
+    <dl class="profile-list">
+
+      <dt>Attendance</dt><dd>{{ education.attendance_rate }}%</dd>
+
+      <dt>Grades</dt><dd>{{ education.get_grade_trend_display }}</dd>
+
+      <dt>Days missed (last term)</dt><dd>{{ education.missed_days_last_term }}</dd>
+
+      <dt>Support visits</dt><dd>{{ education.support_sessions_count }}</dd>
+
+      <dt>Notes</dt><dd>{{ education.behavior_notes|default:"—" }}</dd>
+
+      <dt>School</dt><dd>{{ case.school_name|default:"—" }}</dd>
+
+    </dl>
+
+    {% else %}
+
+    <p>No school details recorded.</p>
+
+    {% endif %}
+
+  </article>
+
+
+
+  <article class="card hb-card card-highlight">
+
+    <h2>Concern level</h2>
+
+    <p><span class="risk-pill risk-{{ case.risk_level }}">{{ case.get_risk_level_display }}</span>
+
+       · Score <strong>{{ case.risk_score }}/100</strong></p>
+
+    <p class="explanation-box">{{ case.risk_explanation }}</p>
+
+    <p class="muted small">A counselor must confirm any action taken.</p>
+
+  </article>
+
+
+
+  {% include "cases/partials/case_status_card.html" %}
+
+</div>
+
+
+
+{% include "cases/partials/case_records.html" %}
+
+
+
+{% if can_counsel %}
+
+<section class="section-block form-card hb-card hb-ai-section-wrap" id="panel-ai-section">
+  <h2><i class="bi bi-stars me-2"></i>Support plan assistant</h2>
+  {% include "recommendations/partials/ai_panel.html" %}
+</section>
+
+<section class="section-block form-card hb-card" id="panel-counselor">
+
+  <h2><i class="bi bi-clipboard-check me-2"></i>Counselor workflow</h2>
+
+  <div class="hb-counselor-panels">
+
+    {% include "cases/partials/panel_transition.html" %}
+
+    {% include "cases/partials/panel_intervention.html" %}
+
+  </div>
+
+</section>
+
+{% endif %}
+
+
+
+{% if show_health_panels %}
+
+<section class="section-block form-card hb-card" id="panel-health">
+
+  <h2><i class="bi bi-heart-pulse me-2"></i>Health &amp; referrals</h2>
+
+  <div class="hb-counselor-panels">
+
+    {% include "cases/partials/panel_schedule.html" %}
+
+    {% include "cases/partials/panel_referral.html" %}
+
+  </div>
+
+</section>
+
+{% endif %}
+
+
+
+{% include "cases/partials/case_timeline.html" %}
+
+{% endblock %}
+
+
